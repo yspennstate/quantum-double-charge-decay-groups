@@ -1,0 +1,863 @@
+\documentclass[11pt,reqno]{amsart}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{longtable}
+\usepackage[rgb]{xcolor}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+\emergencystretch=2em
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\pagestyle{plain}
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\BB}{\mathfrak B}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\Ld}{\LL_{\rm d}}
+\newcommand{\nn}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\defat}[1]{\hyperref[#1]{p.~\pageref*{#1}}}
+\newcommand{\tblsec}[1]{\hyperref[#1]{\S\ref*{#1}}}
+\newcommand{\tbleq}[1]{\hyperref[#1]{(\ref*{#1}), p.~\pageref*{#1}}}
+\newcommand{\tblst}[2]{\hyperref[#2]{#1~\ref*{#2}, p.~\pageref*{#2}}}
+
+\hypersetup{pdftitle={Short-time decay of charge observables in quantum doubles},pdfauthor={Yitzchak Shmalo}}
+\title[Short-time decay of charge observables]{Short-time decay of charge observables\\ in quantum doubles}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{Primary 82B10, 81S22. Secondary 81P15, 81R15}
+\keywords{Quantum double, anyon charge, Davies generator, cluster expansion}
+
+\begin{document}
+\begin{abstract}
+For Davies dynamics of Kitaev's quantum double of a nontrivial finite group \(G\), consider the observables which describe the total charge in a square of side \(2n\). We ask whether, at time \(t\), those belonging to nontrivial charge labels have norm at most \(\exp\{-cn\min(t,1)\}\) for a constant \(c>0\) independent of \(n\). We show that this holds for every admissible bath if and only if \(G\) has order two or three. For every group of order at least four there are a homogeneous bath and a charge label whose observable has norm at least a constant times \(\exp\{-Cnt^2\}\) at small times, with \(C\) independent of \(n\). For the cyclic group \(G=\mathbb Z_4\) we give a bath and a label for which this is the true order: the norm lies between \(\exp\{-Cnt^2\}\) and \(\exp\{-cnt^2\}\).
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+
+\section{The question and the results}\label{sec:intro}
+\phantomsection\label{nt:G}Let \(G\) be a finite group of order \(d>1\), and consider Kitaev's quantum double of \(G\) \cite{Kitaev} with the local Davies dynamics studied by Lucia, P\'erez-Garc\'ia and P\'erez-Hern\'andez \cite{LPP}. \phantomsection\label{nt:Bn}The total charge in the square \(B_n=[-n,n]^2\cap\mathbb Z^2\) of side \(2n\), where \(n\ge1\) is an integer and \(\mathbb Z\) denotes the integers, is described by commuting observables \(W_b\) supported near the boundary of the square \cite[Section~3]{Charge}. \phantomsection\label{nt:label}Here \(b\) runs over the charge labels, and \(W_{a_0}=\one\), the identity operator, for the trivial label \(a_0\). A label is a pair \(b=(K,\sigma)\) of a conjugacy class \(K\) of \(G\) and an irreducible representation \(\sigma\) of the centralizer of a representative of \(K\), and \(a_0=(\{1\},\mathrm{triv})\), where \(1\) is the neutral element and \(\mathrm{triv}\) the trivial representation. \phantomsection\label{nt:Tt}We write \(T_t\) for the Heisenberg semigroup of the dynamics at time \(t\ge0\), and \(\nn{\cdot}\) for the operator norm. \phantomsection\label{nt:bath}On each edge of the lattice the bath is given by finitely many Hermitian matrices, the \emph{couplings}, with positive rates. The couplings on an edge are \emph{irreducible} if only the scalars commute with all of them, and a bath is \emph{homogeneous} if one choice of couplings and rates is used on all horizontal and one on all vertical edges. A bath is \emph{admissible} if it satisfies the hypotheses of Section~\ref{sec:setting}. The \emph{ambient lattice} is the finite lattice which carries the model and contains \(B_n\), and \(\mathbb Z_m\) denotes the cyclic group of order \(m\).
+
+By \cite[Theorem~6.1 and (6.3)]{Charge}, under the hypotheses recalled in Section~\ref{sec:setting}, \phantomsection\label{nt:L}\(\nn{T_tW_b}\le\exp\{-cn\min(t^L,1)\}\) for all \(b\ne a_0\), with a constant \(c>0\) independent of \(n\) and with \(L=d^2-1\). The question raised in \cite{Charge} is whether there is \(c>0\), independent of \(n\), with
+\begin{equation}\label{eq:linear}
+ \nn{T_tW_b}\le\exp\{-cn\min(t,1)\}\qquad(b\ne a_0,\ t\ge0).
+\end{equation}
+We call \eqref{eq:linear} the \emph{linear bound}. We prove that the linear bound holds for every admissible bath if \(d\in\{2,3\}\), and that for every group with \(d\ge4\) it fails for a suitable homogeneous bath.
+
+\begin{theorem}\label{th:small}
+Let \(d\in\{2,3\}\). For every choice of baths satisfying the hypotheses of Section~\ref{sec:setting} there is \(c>0\), independent of \(n\) and of the ambient lattice, such that \eqref{eq:linear} holds.
+\end{theorem}
+
+In words: for groups of order two and three, under any admissible bath, the norm of every nontrivial charge observable falls at least exponentially in the side of the square times the time, for times up to one, and afterwards stays below the value of this bound at time one.
+
+\begin{theorem}\label{th:fail}
+Let \(d\ge4\), and let \(\psi\) be a nontrivial one-dimensional character of \(G\). There is a homogeneous bath satisfying the hypotheses of Section~\ref{sec:setting} such that, for the label \(b=(\{1\},\psi)\ne a_0\), the following holds. For every \(c>0\) there is \(\delta>0\) with
+\[
+ \nn{T_{\delta/n}W_b}>e^{-c\delta}
+\]
+for all large \(n\). Hence \eqref{eq:linear} holds for no \(c>0\).
+\end{theorem}
+
+\begin{theorem}\label{th:all}
+Let \(d\ge4\). There are a homogeneous bath satisfying the hypotheses of Section~\ref{sec:setting}, a label \(b=(\{1\},\sigma)\ne a_0\), with \(\kappa\) the dimension of \(\sigma\), and constants \(C,t_0>0\), independent of \(n\) and of the ambient lattice, such that
+\[
+ \nn{T_tW_b}\ge(2\kappa)^{-1}e^{-Cnt^2}\qquad(0\le t\le t_0,\ n\ge1).
+\]
+In particular no estimate \(\nn{T_tW_b}\le Ae^{-cn\min(t,1)}\) with constants \(A,c>0\) independent of \(n\) holds.
+\end{theorem}
+
+Theorem~\ref{th:fail} has a short proof and gives the failure at the times \(\delta/n\); Theorem~\ref{th:all} reaches times which do not shrink with \(n\) and needs no one-dimensional character.
+
+\begin{theorem}\label{th:four}
+Let \(G=\mathbb Z_4\). There are a homogeneous bath satisfying the hypotheses of Section~\ref{sec:setting}, a label \(b\ne a_0\), and constants \(t_0,c,C>0\), independent of \(n\) and of the ambient lattice, such that
+\[
+ e^{-Cnt^2}\le\nn{T_tW_b}\le e^{-cnt^2}\qquad(0\le t\le t_0,\ n\ge1).
+\]
+In particular no estimate \(\nn{T_tW_b}\le Ae^{-cn\min(t,1)}\) with constants \(A,c>0\) independent of \(n\) holds.
+\end{theorem}
+
+The last assertion follows from the lower bound. At \(t=\min\{t_0,c/(2C)\}\) one has \(e^{-Cnt^2}\ge e^{-cnt/2}\), so such an estimate would give \(Ae^{-cn\min(t,1)}\ge e^{-cn\min(t,1)/2}\) for all \(n\) (we may take \(t_0\le1\)), which is impossible.
+
+The open problems of \cite{Charge} give a single site of dimension four, with three jumps which generate all matrices and a unitary \(Y\), such that \(\nn{e^{t\mathcal D}Y}=1-O(t^2)\), where \phantomsection\label{nt:calD}\(\mathcal D\) is the sum of the three dissipators. Theorem~\ref{th:four} realizes this behaviour in the quantum double.
+
+\phantomsection\label{nt:perfect}Theorems~\ref{th:small} and~\ref{th:all} answer the question.
+
+\begin{cor}
+Let \(G\) be a nontrivial finite group of order \(d\). Then \eqref{eq:linear} holds, with some \(c>0\), for every choice of baths satisfying the hypotheses if and only if \(d\le3\). If \(d\ge4\), it fails already for a homogeneous bath.
+\end{cor}
+
+This includes the perfect groups, those equal to their commutator subgroup, which have no nontrivial one-dimensional character. For a group with a nontrivial centre which is not cyclic of prime order, Theorem~\ref{th:central} gives a further lower bound, of the form \(e^{-Cnt^k}\) with \(k\) the index of a cyclic central subgroup.
+
+\begin{remark}
+The failure in Theorem~\ref{th:fail} depends on the bath. Suppose that on every edge the identity and the couplings span all \(d\times d\) matrices. Then words of length at most one in the couplings span the matrix algebra, and \cite[Theorem~6.1]{Charge}, applied as in the derivation of \cite[(6.3)]{Charge} with \(L=1\), gives \eqref{eq:linear}, for every finite group. The bath of \cite[Section~12.1]{Charge} for the symmetric group \(S_3\), built on an orthonormal basis of single-edge matrices, is of this kind. Irreducibility alone allows couplings with a large common kernel.
+\end{remark}
+
+Section~\ref{sec:setting} recalls the model, the baths and the charge observables, and records three elementary facts. Section~\ref{sec:fail} proves Theorem~\ref{th:fail} by a second order Taylor estimate with a suitable test vector. Section~\ref{sec:product} proves Lemma~\ref{lem:product}, which extends the estimate for products of local jumps of \cite{Charge}, and Lemma~\ref{lem:criterion}, which tests its hypothesis. Section~\ref{sec:four} proves Theorem~\ref{th:four}, using these two lemmas for the upper bound and a polymer expansion for the lower bound. Section~\ref{sec:small} proves Theorem~\ref{th:small}, again by the two lemmas. Section~\ref{sec:further} treats low temperature and central elements. Section~\ref{sec:perfect} proves Theorem~\ref{th:all}: a change of variables turns the test vector into a product vector, and a polymer expansion then reaches fixed times. Section~\ref{sec:open} collects questions at which the present proofs stop, and a \hyperref[sec:notation]{table of notation} is at the end.
+
+\section{Setting}\label{sec:setting}
+\subsection{Model and baths}\label{ssec:model}
+We recall the model of \cite[Section~2]{Charge}. \raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:l2}}Put the space \(\ell^2(G)\) of functions on \(G\), with its orthonormal basis \(|x\rangle\), \(x\in G\), on each oriented edge \(e\) of a finite square lattice, either a torus or a planar box, containing a contractible copy of \(B_n\) with at least two extra layers of vertices; here \(n\ge1\). We write \(v\) for a vertex and \(f\) for a face. \phantomsection\label{nt:gauge}A configuration \(x=(x_e)_e\) assigns an element of \(G\) to every edge. The gauge transformation \((g_v)_v\), with \(g_v\in G\), acts on configurations by \(x_e\mapsto g_{t(e)}x_eg_{s(e)}^{-1}\), where \(s(e),t(e)\) are the source and target of \(e\). The holonomy of a path is the product of its edge values, a value being inverted for a reverse traversal and later factors placed on the left. \phantomsection\label{nt:H}The Hamiltonian is \(H=\sum_v(\one-A_v)+\sum_f(\one-B_f)\), where the star projection \(A_v\) averages the gauge transformations at \(v\) and the face projection \(B_f\) selects trivial holonomy. The checks \(A_v,B_f\) commute. Incomplete checks at the outer boundary may be omitted.
+
+The Heisenberg semigroup is \(T_t=e^{t\LL}\), with
+\begin{equation}\label{eq:gen}
+ \LL(Y)=i[H,Y]+\sum_e\LL_e(Y),\qquad\LL_e=\sum_{\alpha,\omega}g_{e\alpha}(\omega)\,\DD[S_{e\alpha,\omega}],
+\end{equation}
+where \(\DD[S](Y)=S^*YS-\frac12\{S^*S,Y\}\). Here \(Y\) is an operator on the tensor product of the edge spaces, \(S^*\) is the adjoint of \(S\), \([\cdot,\cdot]\) is the commutator, \(\{\cdot,\cdot\}\) the anticommutator and \(i\) the imaginary unit. \phantomsection\label{nt:S}The index \(\alpha\) labels the couplings on \(e\), and \(\omega\), a Bohr frequency, runs over the possible changes of energy. The couplings \(S_{e\alpha}\) are Hermitian single-edge matrices, and \(S_{e\alpha,\omega}\) is the component of \(S_{e\alpha}\) with \([H,S_{e\alpha,\omega}]=\omega S_{e\alpha,\omega}\), so that \(\sum_\omega S_{e\alpha,\omega}=S_{e\alpha}\). \phantomsection\label{nt:rates}The rates of the nonzero components are positive and satisfy \(g_{e\alpha}(\omega)=e^{-\beta\omega}g_{e\alpha}(-\omega)\) for \(\omega>0\), with \(0\le\beta<\infty\) fixed. On each edge the commutant of \(\{S_{e\alpha}\}_\alpha\) consists of the scalars. There is a finite list of types of local baths (couplings and rates). The horizontal edges are oriented to the right and the vertical edges upwards, and the couplings are written in the basis belonging to this orientation. A bath is \emph{homogeneous} if one type is used on all horizontal and one on all vertical edges, the same for all \(n\). These are the hypotheses referred to in Section~\ref{sec:intro}. \phantomsection\label{nt:const}All constants below are uniform in \(n\) and in the ambient lattice, and the letters \(c,C,C'\) denote positive constants. Inner products \(\ip\cdot\cdot\) are linear in the second argument, and \(\otimes\) is the tensor product.
+
+\subsection{The charge observables}\label{ssec:charge}
+\raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:ribbon}}A vertex of \(B_n\) is a \emph{boundary vertex} if one of its coordinates is \(\pm n\), a \emph{corner} if both are, and an \emph{interior vertex} otherwise. The \(8n\) edges of the boundary of \(B_n\) are called \emph{tangential}, and the \(8n-4\) edges of \(B_n\) joining a noncorner boundary vertex to an interior vertex are called \emph{spokes}. Together they form the \emph{ribbon}. Let \(\TT\) be the set of tangential edges. An \emph{outward edge} joins a boundary vertex of \(B_n\) to a vertex outside \(B_n\).
+
+A label \(b=(K,\sigma)\) consists of a conjugacy class \(K\) and an irreducible representation \(\sigma\) of the centralizer of a representative of \(K\); \(a_0=(\{1\},\mathrm{triv})\). Let \(y\) be the values on the tangential edges, \(Q_y\) the corresponding diagonal projection and \(h(y)\) the holonomy around the boundary from a fixed boundary vertex, the base point. By \cite[(3.1)]{Charge},
+\begin{equation}\label{eq:W}
+ W_b=\frac1{|K|}\sum_y\sum_{k\in K\cap Z(h(y))}\frac{\chi_{\sigma^k}(h(y))}{\dim\sigma}\,Q_yU(y,k),
+\end{equation}
+where \(Z(h)\) is the centralizer of \(h\), \(\sigma^k\) is \(\sigma\) transported to \(Z(k)\), \(\chi_{\sigma^k}\) is the character of \(\sigma^k\), \(\dim\sigma\) is the dimension of \(\sigma\), \(|K|\) is the number of elements of \(K\), and \(U(y,k)\) is the action on the edges of \(B_n\) of the boundary gauge transformation which fixes \(y\) and has value \(k\) at the base point (the neutral element at interior vertices). Before Section~\ref{sec:further} we use this only in two cases.
+
+\emph{(a)} Let \(K=\{1\}\) and let \(\sigma=\psi\) be one-dimensional. Then \(U(y,1)=\one\), and \(W_b\) is multiplication by \(\psi(h(y))\). \phantomsection\label{nt:se}Writing \(s_e=1\) if the lattice orientation of \(e\in\TT\) agrees with the direction of traversal in \(h(y)\), and \(s_e=-1\) otherwise,
+\begin{equation}\label{eq:Wpsi}
+ W_b=\prod_{e\in\TT}\psi(x_e)^{s_e}.
+\end{equation}
+
+\phantomsection\label{nt:ue}\emph{(b)} Let \(G\) be abelian, written additively, and \(b=(k,\sigma)\) with \(k\in G\) and \(\sigma\) a character. The boundary gauge transformation in \(U(y,k)\) has the value \(k\) at every boundary vertex. It leaves the tangential edges and the interior edges unchanged and translates the value on each spoke by \(k\) or by \(-k\), according to its orientation. Hence \(W_b\) is a tensor product of single-edge unitaries \(u_e\) over the ribbon: \(u_e\) is multiplication by \(\sigma(x_e)^{s_e}\) for \(e\in\TT\), and translation by \(\pm k\) for a spoke \(e\).
+
+In both cases \(W_b\) is unitary and commutes with every check. In (a) the function \(\psi(h(y))\) is diagonal and gauge invariant. In (b) the translations also commute with all gauge transformations; they are part of a gauge transformation on each inner face, and they do not touch the other faces.
+
+\subsection{Three elementary facts}\label{ssec:facts}
+\raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:He}}For an edge \(e\) let \(H_e\) be the sum of \(\one-A_v\), \(\one-A_w\), \(\one-B_f\), \(\one-B_g\) over the two endpoints \(v,w\) and the two faces \(f,g\) of \(e\) (omitting checks which are not present), let \(\Pi_m\) be its spectral projection for the eigenvalue \(m\), and \phantomsection\label{nt:Ne}let \(N_e\) be the set of edges consisting of \(e\) and the edges of these checks. The other checks commute with \(S_{e\alpha}\) and with \(H_e\). Hence
+\begin{equation}\label{eq:freq}
+ S_{e\alpha,\omega}=\sum_m\Pi_{m+\omega}S_{e\alpha}\Pi_m .
+\end{equation}
+Thus \(S_{e\alpha,\omega}\) acts on \(N_e\) only, \(|\omega|\le4\), and \(\nn{S_{e\alpha,\omega}}\le\nn{S_{e\alpha}}\). \phantomsection\label{nt:M0}In particular there is a constant \(M_0\) with \(\nn{\LL_e}\le M_0\) for all \(e\), where the norm of a map on operators is the one induced by the operator norm. \phantomsection\label{nt:Ld}Put \(\Ld=\sum_e\LL_e\).
+
+\begin{lemma}\label{lem:comm}
+Let \(W\) commute with every check. Then \(T_tW=e^{t\Ld}W\). Moreover, if \(S_{e\alpha}\) commutes with \(W\), then \(\DD[S_{e\alpha,\omega}](W)=0\) for all \(\omega\).
+\end{lemma}
+\begin{proof}
+If \([H,Y]=0\) and \([H,S]=\omega S\), then \([H,S^*]=-\omega S^*\), so that \(H\) commutes with \(S^*YS\) and with \(S^*S\). Thus \(\Ld\) preserves the commutant of \(H\), on which \(i[H,\cdot\,]\) vanishes. This gives the first claim. For the second, the \(\Pi_m\) are polynomials in the checks, so by \eqref{eq:freq} both \(S_{e\alpha,\omega}\) and its adjoint commute with \(W\).
+\end{proof}
+
+\begin{lemma}\label{lem:second}
+Let \(W\) be a tensor product of single-edge unitaries over the edges of \(\TT\) which commutes with every check. Then \(\nn{\Ld^2W}\le Cn^2\), and hence
+\[
+ \nn{T_tW-W-t\Ld W}\le Cn^2t^2/2\qquad(t\ge0).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:comm}, \(\Ld W=\sum_{e\in\TT}\LL_eW\). \phantomsection\label{nt:inout}Fix \(e\in\TT\) and factor \(W=W_{\rm in}W_{\rm out}\), where \(W_{\rm in}\) collects the factors on \(N_e\). Then \(\LL_e(W)=X_eW_{\rm out}\) with \(X_e=\LL_e(W_{\rm in})\) supported on \(N_e\). Let \(e'\notin\TT\) with \(N_{e'}\cap N_e=\emptyset\). Each \(S_{e'\alpha,\omega}\) is supported on \(N_{e'}\), and it commutes with \(W\) as in the proof of Lemma~\ref{lem:comm}. Hence it commutes with \(W_{\rm in}\), with \(W_{\rm out}=W_{\rm in}^*W\) and with \(X_e\), and the same holds for its adjoint. Therefore \(\LL_{e'}(X_eW_{\rm out})=0\). For each \(e\in\TT\) only the \(8n\) edges of \(\TT\) and a bounded number of other edges \(e'\) remain. This proves \(\nn{\Ld^2W}\le Cn^2\). The second estimate is Taylor's formula together with Lemma~\ref{lem:comm} and the fact that \(e^{s\Ld}\) is unital and completely positive, hence a contraction.
+\end{proof}
+
+\section{Failure of the linear bound}\label{sec:fail}
+In this section \(d\ge4\) and \(\psi\) is a nontrivial one-dimensional character. \phantomsection\label{nt:EE}Let \(\EE=\operatorname{span}\{1,\psi,\overline\psi\}\subset\ell^2(G)\), where \(1\) is the constant function and the bar is complex conjugation. On every edge take the couplings consisting of the point projections \(|a\rangle\langle a|\), \(a\in G\), and a basis of the Hermitian operators on \(\EE^\perp\), extended by zero on \(\EE\), with any positive rates satisfying detailed balance.
+
+\begin{lemma}\label{lem:irr}
+This bath is irreducible.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:irr}No point function \(\delta_a=|a\rangle\) lies in \(\EE\). Indeed, the elements of \(\EE\) are constant on the cosets of \(\ker\psi\), which excludes \(\delta_a\) if \(\ker\psi\ne1\). If \(\ker\psi=1\), then \(G\) is cyclic of order \(d\ge4\), and \(\delta_a\) has all \(d\) Fourier coefficients nonzero, while elements of \(\EE\) have at most three.
+
+Let \(T\) commute with all the couplings. It commutes with the point projections, so \(T\delta_a=t_a\delta_a\). Let \(P\) be the orthogonal projection onto \(\EE^\perp\). Since \(T\) commutes with all operators on \(\EE^\perp\) extended by zero, in particular with \(P\), we have \(TP=PT=\lambda P\) for a scalar \(\lambda\). Hence \(t_aP\delta_a=PT\delta_a=TP\delta_a=\lambda P\delta_a\). Since \(P\delta_a\ne0\), \(t_a=\lambda\) for all \(a\).
+\end{proof}
+
+\phantomsection\label{nt:Tp}Let \(n\ge2\), and let \(\TT'\subset\TT\) consist of the \(8n-8\) tangential edges with no corner of \(B_n\) as an endpoint. \phantomsection\label{nt:faces}For \(e\in\TT'\), oriented from \(\tau\) to \(\eta\), let \(F_e^{\rm in},F_e^{\rm out}\) be the faces containing \(e\) inside and outside \(B_n\), and let \(h_e^{\rm in},h_e^{\rm out}\) be the holonomies of the paths of three edges from \(\eta\) to \(\tau\) around these faces. The holonomies of the two faces, based at \(\tau\), are \(h_e^{\rm in}x_e\) and \(h_e^{\rm out}x_e\). \phantomsection\label{nt:ov}For each boundary vertex \(v\) choose an outward edge \(o_v\) at \(v\). \phantomsection\label{nt:Psig}Define
+\begin{equation}\label{eq:test}
+ \Psi(x)=\mathsf c\prod_{v\in\partial B_n}\psi(x_{o_v})\prod_{e\in\TT'}[h_e^{\rm in}=h_e^{\rm out}]\,\bigl(1-\psi(h_e^{\rm in}x_e)^{-s_e}\bigr),
+\end{equation}
+where \([\,\cdot\,]\) is \(1\) or \(0\) according to the truth of the statement, \(\partial B_n\) is the set of boundary vertices, and \(\mathsf c>0\) normalizes \(\Psi\).
+
+\begin{lemma}\label{lem:test}
+The function \(\Psi\) does not vanish identically. For \(e\in\TT'\) and all \(\alpha,\omega\) belonging to the couplings on \(\EE^\perp\),
+\[
+ S_{e\alpha,\omega}\Psi=0,\qquad S_{e\alpha,\omega}W_b\Psi=0,
+\]
+where \(b=(\{1\},\psi)\).
+\end{lemma}
+\begin{proof}
+\emph{Nonvanishing.} Take \(a\in G\) with \(\psi(a)\ne1\). Each of the faces \(F_e^{\rm in},F_e^{\rm out}\), \(e\in\TT'\), has an edge parallel to \(e\) which lies in no other of these faces and is neither on the ribbon nor outward. Set all edges equal to \(1\) except these, and choose their values so that \(h_e^{\rm in}=h_e^{\rm out}=a\). Then every factor in \eqref{eq:test} is nonzero.
+
+\emph{Stars.} Let \(v\in\partial B_n\) and apply the gauge transformation by \(g\) at \(v\). If \(v\) is an endpoint of \(e\in\TT'\), both \(h_e^{\rm in}x_e\) and \(h_e^{\rm out}x_e\) are conjugated by \(g\) (if \(v=\tau\)) or both are unchanged (if \(v=\eta\)). So the indicator and \(\psi(h_e^{\rm in}x_e)\) are unchanged. Factors belonging to edges \(e\in\TT'\) not containing \(v\) involve no edge at \(v\). Among the values \(x_{o_{v'}}\) only \(x_{o_v}\) changes, and \(\psi(x_{o_v})\) is multiplied by \(\psi(g)\) or \(\psi(g)^{-1}\), according to the orientation of \(o_v\). Hence \(\Psi\) is multiplied by a nontrivial character of \(g\), and averaging over \(g\) gives \(A_v\Psi=0\). Since \(W_b\) commutes with \(A_v\), also \(A_vW_b\Psi=0\).
+
+\emph{Faces.} On the support of \(\Psi\) one has \(h_e^{\rm in}x_e=h_e^{\rm out}x_e\), and this element is not \(1\) since its character value is not \(1\). So both face projections of \(e\) annihilate \(\Psi\) and \(W_b\Psi\).
+
+Consequently \(H_e\Psi=4\Psi\) and \(H_eW_b\Psi=4W_b\Psi\) for \(e\in\TT'\).
+
+\emph{Dependence on \(x_e\).} Fix all edges other than \(e\in\TT'\). In \eqref{eq:test} the value \(x_e\) occurs only in the factor \(1-\psi(h_e^{\rm in}x_e)^{-s_e}\) belonging to \(e\) itself. Hence, as a function of \(x_e\), \(\Psi\) is a multiple of \(1-c\,\psi(x_e)^{-s_e}\), where \(c=\psi(h_e^{\rm in})^{-s_e}\). By \eqref{eq:Wpsi}, \(W_b\Psi\) is then a multiple of \(\psi(x_e)^{s_e}-c\). Both functions lie in \(\EE\). Therefore \(S_{e\alpha}\Psi=0=S_{e\alpha}W_b\Psi\) if \(S_{e\alpha}\) vanishes on \(\EE\). Now \eqref{eq:freq} and \(H_e=4\) on both vectors give the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fail}]
+Take the bath above and \(W=W_b\). Couplings which are point projections commute with \(W\), so by Lemma~\ref{lem:comm} they do not contribute to \(\LL_eW\). Edges outside \(\TT\) do not contribute either. Let \(e\in\TT'\) and let \(S=S_{e\alpha,\omega}\) be a component of a coupling on \(\EE^\perp\). By Lemma~\ref{lem:test}, \(S\Psi=0=SW\Psi\), and hence
+\[
+ \ip{W\Psi}{\DD[S](W)\Psi}=\ip{SW\Psi}{WS\Psi}-\tfrac12\ip{SW\Psi}{SW\Psi}-\tfrac12\ip{S\Psi}{S\Psi}=0,
+\]
+using \(W^*W=\one\) in the last term. Thus only the eight edges of \(\TT\setminus\TT'\) remain, and \(|\ip{W\Psi}{\Ld W\,\Psi}|\le8M_0\). Since \(\ip{W\Psi}{W\Psi}=1\), Lemma~\ref{lem:second} gives
+\[
+ \nn{T_tW}\ge|\ip{W\Psi}{(T_tW)\Psi}|\ge1-8M_0t-Cn^2t^2/2.
+\]
+At \(t=\delta/n\) the right side is \(1-8M_0\delta/n-C\delta^2/2\). Given \(c>0\), we have \(e^{-c\delta}\le1-c\delta+c^2\delta^2/2\), which is smaller than the right side if \(\delta\) is chosen small and then \(n\) large. Finally, \eqref{eq:linear} would give \(\nn{T_{\delta/n}W}\le e^{-c\delta}\) for \(n\ge\delta\).
+\end{proof}
+
+\section{Products of local jumps}\label{sec:product}
+The following extends \cite[Theorem~6.1]{Charge} for observables which are tensor products of unitaries at the selected sites. The words in the jumps need not span the matrix algebra.
+
+\phantomsection\label{nt:product}Let \(\hh_1,\dots,\hh_N,\hh'\) be finite-dimensional Hilbert spaces and
+\[
+ \GG=\GG_0+\sum_{j=1}^N(\JJ_j+\RR_j),\qquad\JJ_j(X)=\sum_\alpha L_{j\alpha}^*XL_{j\alpha},\qquad\RR_j=-\tfrac12\{\JJ_j(\one),\cdot\,\}+\Lambda_j,
+\]
+where \(\GG_0\) is a Lindblad generator on \(\hh'\), the \(L_{j\alpha}\) act on \(\hh_j\), and \(\Lambda_j\) is a Lindblad generator on \(\hh_j\otimes\hh'\). Here \(X\) is an operator on the tensor product of these spaces, and a Lindblad generator is the generator of a unital completely positive semigroup. All maps are extended by the identity to the other factors. \phantomsection\label{nt:MM}Let \(\nn{\cdot}_{\cb}\) be the completely bounded norm, and let \(\nn{\JJ_j}_{\cb},\nn{\RR_j}_{\cb}\le M\). Let \(l\ge1\) \phantomsection\label{nt:Bj}and \(B_j=\sum_{k=0}^l\JJ_j^k/k!\).
+
+\begin{lemma}\label{lem:product}
+Let \(u_j\) be unitaries on \(\hh_j\) and \(\delta>0\) such that for all \(j\)
+\begin{equation}\label{eq:P}
+ \begin{pmatrix}B_j(\one)&B_j(u_j)\\B_j(u_j)^*&B_j(\one)\end{pmatrix}\ge\delta\,\one .
+\end{equation}
+Let \(Y=u_1\otimes\dots\otimes u_N\otimes Y'\) with \(Y'\) an operator on \(\hh'\) of norm at most one. Then
+\[
+ \nn{e^{t\GG}Y}\le\exp\{-cN\min(t^l,1)\}\qquad(t\ge0),
+\]
+where \(c>0\) depends only on \(l,M,\delta\).
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:t0}Since \(e^{t\GG}\) is a contraction, it suffices to prove \(\nn{e^{t\GG}Y}\le\exp(-\delta Nt^l/2)\) for \(0<t\le t_0\), where \(t_0<1\) depends only on \(l,M,\delta\). Expand \(e^{t\GG}\) in the Dyson series with free evolution \(e^{u\GG_0}\) and insertions \(\JJ_j,\RR_j\) at ordered times. The series converges absolutely.
+
+\emph{Marking.} For a term of the series let \(k_j\) be the number of insertions \(\JJ_j\). \phantomsection\label{nt:pk}Put \(p(k)=t^{l-k}\) for \(k\le l\) and \(p(k)=0\) for \(k>l\), and expand \(1=\prod_j\bigl(p(k_j)+(1-p(k_j))\bigr)\). Call \(j\) marked if the factor \(p(k_j)\) is chosen. \phantomsection\label{nt:EAU}Let \(E\) be the set of marked \(j\) for which \(\RR_j\) occurs in the term, \(A\) the set of marked \(j\) for which it does not, and \(U\) the set of unmarked \(j\). Complements such as \(E^c\) and \(A^c\) are taken in \(\{1,\dots,N\}\).
+
+Fix \(E\), \phantomsection\label{nt:zeta}and fix the types and times of all insertions belonging to sites in \(E\); call these data \(\zeta\). For \(j\in A\) the only insertions at \(j\) are \(\JJ_j\), and \(\JJ_j\) commutes with all the other maps in the term. Summing over all interleavings therefore covers the whole ordered simplex of their times, and the contribution of site \(j\) factors as
+\[
+ \sum_{k=0}^lt^{l-k}\frac{t^k}{k!}\JJ_j^k=t^lB_j .
+\]
+Apply these factors to \(Y\) first. \phantomsection\label{nt:XiA}The result is \(\bigl(\bigotimes_{j\in A}t^lB_j(u_j)\bigr)\otimes\Xi_A\), where \(\Xi_A\) is the sum, over the insertions at \(U\) interleaved with \(\zeta\), with weights \(\prod_{j\in U}(1-p(k_j))\), applied to \(Y_{A^c}=\bigl(\bigotimes_{j\notin A}u_j\bigr)\otimes Y'\). Hence
+\begin{equation}\label{eq:decomp}
+ e^{t\GG}Y=\sum_E\int d\zeta\,\Bigl(\prod_{j\in E}p(k_j)\Bigr)\sum_{A\subset E^c}\Bigl(\bigotimes_{j\in A}t^lB_j(u_j)\Bigr)\otimes\Xi_A(\zeta),
+\end{equation}
+where \(\int d\zeta\) denotes the sum over types and the integral over ordered times, each \(\RR_j\), \(j\in E\), occurring at least once.
+
+\emph{A positive bound for \(\Xi_A\).} \phantomsection\label{nt:counter}We use arrays \((X_c)\) of operators on \(\bigotimes_{j\notin A}\hh_j\otimes\hh'\), indexed by counters \(c\in\{0,\dots,l+1\}^U\), and the generator
+\[
+ (\widehat{\GG} X)_c=\GG_0X_c+\sum_{j\in U}\bigl(\JJ_jX_{c+\epsilon_j}+\RR_jX_c\bigr),
+\]
+where \(\epsilon_j\) raises the counter \(c_j\) by one, up to the cap \(l+1\). It generates a completely positive semigroup: the loss terms \(-\frac12\{\JJ_j(\one),\cdot\,\}\) generate completely positive maps, so do \(\GG_0\) and the \(\Lambda_j\), and the gains with the shifts are completely positive; now use the Lie--Trotter product formula. Start with \(X_c(0)=Y_{A^c}\prod_{j\in U}(1-p(c_j))\), let \(X'=\widehat{\GG} X\) between the times of \(\zeta\), and apply the maps of \(\zeta\) to every \(X_c\) at their times. Then \(X_0(t)=\Xi_A(\zeta)\).
+
+\phantomsection\label{nt:eta}For \(0\le u\le t\) and \(j\in U\) (we drop \(j\)) set \(a_k(u)=\sum_{i=0}^{l-k}t^{l-k-i}\frac{u^i}{i!}\JJ^i(\one)\) and
+\[
+ \eta_k(u)=\one-a_k(u)+C_kut^{l-k}\one\quad(0\le k\le l),\qquad\eta_{l+1}=\one,
+\]
+where \(C_{l+1}=0\) and \(C_k=M(e^M+C_{k+1})\) for \(k\le l\). Then \(\eta_k(0)=(1-p(k))\one\), \(\nn{a_k}\le e^Mt^{l-k}\), and \(\eta_k\ge0\) if \(t\le e^{-M}\). We claim that, the prime being the derivative in \(u\),
+\[
+ \eta_k'\ge\JJ(\eta_{k+1})+\RR(\eta_k),
+\]
+with \(\eta_{l+2}=\eta_{l+1}\). Note that \(\RR(\one)=-\JJ(\one)\). For \(k=l+1\) both sides vanish. For \(k=l\) we have \(\eta_l=C_lu\one\), and the right side is \((1-C_lu)\JJ(\one)\le M\one\le C_l\one\). For \(k<l\) we have \(a_k'=\JJ(a_{k+1})\), so that the difference of the two sides is
+\[
+ C_kt^{l-k}\one-C_{k+1}ut^{l-k-1}\JJ(\one)+\RR(a_k)+C_kut^{l-k}\JJ(\one)\ge\bigl(C_k-MC_{k+1}-Me^M\bigr)t^{l-k}\one=0 .
+\]
+
+\phantomsection\label{nt:Om}Let \(\Omega_c(u)=\bigotimes_{j\in U}\eta_{j,c_j}(u)\), extended by identities. Since each \(\JJ_j,\RR_j\) acts on no other \(\hh_i\) with \(i\ne j\), and \(\GG_0\Omega_c=0\), the product rule gives \(F=\Omega'-\widehat{\GG}\Omega\ge0\). Consider
+\[
+ \Phi_c=\begin{pmatrix}\Omega_c&X_c\\X_c^*&\Omega_c\end{pmatrix}.
+\]
+Initially \(\Phi_c\ge0\), since \(\nn{Y_{A^c}}\le1\). Between the times of \(\zeta\) we have \(\Phi'=(\widehat{\GG}\otimes\mathrm{id}_2)\Phi+\operatorname{diag}(F,F)\), and variation of constants shows that positivity persists; here \(\mathrm{id}_2\) is the identity map on \(2\times2\) matrices. At a time of \(\zeta\) replace \(X_c\) by \(V(X_c)/\nn V_{\cb}\), where \(V\in\{\JJ_i,\RR_i\}\), \(i\in E\), is the inserted map (terms with \(V=0\) are omitted). \phantomsection\label{nt:Zc}Positivity persists: \(X_c=\Omega_c^{1/2}Z\,\Omega_c^{1/2}\) with \(\nn Z\le1\) (on the support of \(\Omega_c\), if \(\Omega_c\) is singular), and \(V\) acts only on tensor factors where \(\Omega_c\) is the identity, so that \(V(X_c)=\Omega_c^{1/2}V(Z)\,\Omega_c^{1/2}\) with \(\nn{V(Z)}\le\nn V_{\cb}\). Consequently, with \(w(\zeta)\) the product of the norms \(\nn V_{\cb}\),
+\[
+ \begin{pmatrix}w\,\Omega_0(t)&\Xi_A\\\Xi_A^*&w\,\Omega_0(t)\end{pmatrix}\ge0 .
+\]
+
+\phantomsection\label{nt:Pj}\emph{Summing over \(A\) before taking norms.} By \eqref{eq:P}, the blocks
+\[
+ P_j=\begin{pmatrix}t^l(B_j(\one)-\delta)&t^lB_j(u_j)\\t^lB_j(u_j)^*&t^l(B_j(\one)-\delta)\end{pmatrix}
+\]
+are positive. The tensor product of the \(P_j\), \(j\in A\), with the positive block just obtained, compressed to the two corners (all block indices equal to \(1\), or all equal to \(2\)), is positive. It has off-diagonal entry \(\bigl(\bigotimes_At^lB_j(u_j)\bigr)\otimes\Xi_A\) and diagonal entries \(w\bigl(\bigotimes_At^l(B_j(\one)-\delta)\bigr)\otimes\bigotimes_U\eta_{j,0}(t)\). Sum over \(A\subset E^c\). Since \(a_{j,0}(t)=t^lB_j(\one)\), each diagonal entry becomes
+\[
+ w\bigotimes_{j\notin E}\bigl(\eta_{j,0}(t)+t^l(B_j(\one)-\delta)\bigr)=w\,\lambda^{N-|E|}\one,\qquad\lambda=1-\delta t^l+C_0t^{l+1}.
+\]
+A positive block with both diagonal entries equal to a multiple \(\mu\one\) has off-diagonal entry of norm at most \(\mu\). Hence the sum over \(A\) in \eqref{eq:decomp} has norm at most \(w(\zeta)\lambda^{N-|E|}\).
+
+\phantomsection\label{nt:C1}\emph{The sites in \(E\).} Each \(j\in E\) carries \(k\le l\) insertions \(\JJ_j\), \(r\ge1\) insertions \(\RR_j\) and the weight \(t^{l-k}\). The sum over interleavings makes the time integrals factor over the sites and over the two kinds, so that
+\[
+ \int d\zeta\,\prod_{j\in E}p(k_j)\,w(\zeta)\le\Bigl(\sum_{k=0}^lt^{l-k}\frac{(Mt)^k}{k!}\sum_{r\ge1}\frac{(Mt)^r}{r!}\Bigr)^{|E|}\le(C_1t^{l+1})^{|E|}
+\]
+with \(C_1\) depending on \(l,M\). Summing over \(E\) in \eqref{eq:decomp},
+\[
+ \nn{e^{t\GG}Y}\le\bigl(\lambda+C_1t^{l+1}\bigr)^N\le e^{-\delta Nt^l/2}
+\]
+for \(t\le t_0\).
+\end{proof}
+
+\begin{lemma}\label{lem:criterion}
+Condition \eqref{eq:P} holds for some \(\delta>0\) if and only if the only vector \(\phi\in\hh_j\) with \(Ku_j\phi=u_jK\phi\) for every word \(K\) of length at most \(l\) in the \(L_{j\alpha}\) is \(\phi=0\).
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:words}We have \(B_j(X)=\sum_KK^*XK/|K|!\), the sum over these words, \(|K|\) denoting the length. Since \(u_j\) is unitary, the quadratic form of the block in \eqref{eq:P} at \((\psi_1,-\phi)\) equals \(\sum_K\nn{K\psi_1-u_jK\phi}^2/|K|!\). It vanishes if and only if \(\psi_1=u_j\phi\) (the empty word) and \(Ku_j\phi=u_jK\phi\) for all \(K\). A positive operator in finite dimension is bounded below if and only if its kernel is zero.
+\end{proof}
+
+\section{The group \texorpdfstring{\(\mathbb Z_4\)}{Z4}}\label{sec:four}
+Let \(G=\mathbb Z_4\), \phantomsection\label{nt:Sfour}\(X|x\rangle=|x+1\rangle\), and on every edge take the three couplings
+\[
+ S_1=X+X^{-1},\qquad S_2=\operatorname{diag}(1,0,-1,0),\qquad S_3=\operatorname{diag}(0,1,0,-1),
+\]
+with any positive rates satisfying detailed balance. The bath is irreducible: \(S_2,S_3\) together separate the four basis vectors, and \(S_1\) connects them in a cycle. Let \(b=(\{0\},\chi)\) with \(\chi(x)=(-1)^x\). By \eqref{eq:Wpsi}, \(W=W_b=\prod_{e\in\TT}(-1)^{x_e}\), a Hermitian unitary.
+
+\subsection{The upper bound}\label{ssec:upper}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:four}]
+Choose tangential edges \(e_1,\dots,e_N\), \(N\ge n/C\), such that no set \(N_{e'}\) contains two of them. \phantomsection\label{nt:gstar}Let \(g_*>0\) be the smallest rate of a nonzero component. For a coupling \(S=S_{e\alpha}\), with at most nine components, and with \(\boldsymbol1\) the vector with all entries \(1\), the matrix \(\operatorname{diag}(g_{e\alpha}(\omega))_\omega-(g_*/9)\boldsymbol1\boldsymbol1^*\) \phantomsection\label{nt:ones}is positive semidefinite by the Cauchy--Schwarz inequality, so that \(\LL_e\) contains \((g_*/9)\DD[S]\) as a summand, the remainder being a Lindblad generator on \(N_e\) \cite[Section~6]{Charge}. By Lemma~\ref{lem:comm}, \(T_tW=e^{t\Ld}W\). Apply Lemma~\ref{lem:product} with \(\hh_j=\ell^2(G)\) on \(e_j\), the jumps \(L_{ji}=(g_*/9)^{1/2}S_i\), \(i=1,2,3\), \(u_j=\operatorname{diag}(1,-1,1,-1)\), \(Y'\) the remaining factors of \(W\), and \(l=2\). The terms of the generator not meeting any \(e_j\) form \(\GG_0\), and those meeting \(e_j\), together with the remainder just described, form \(\Lambda_j\). Only a bounded number of edge terms meet \(e_j\), so the completely bounded norms in Lemma~\ref{lem:product} are uniformly bounded.
+
+It remains to check the criterion of Lemma~\ref{lem:criterion}; write \(u=u_j\). Let \([K,u]\phi=0\) for all words of length at most two. The matrices \(S_2,S_3\) commute with \(u\), while \(S_1u=-uS_1\). From \(K=S_1\) we get \(S_1\phi=0\). From \(K=S_1S_i\), \(i=2,3\), we get \([S_1S_i,u]\phi=-2uS_1S_i\phi=0\). Now \(S_1=X(\one+X^2)\) since \(X^4=\one\), so \(S_1\phi=0\) means \(X^2\phi=-\phi\). Since \(X^2S_iX^{-2}=-S_i\), the vector \(S_i\phi\) satisfies \(X^2S_i\phi=S_i\phi\). On such vectors \(S_1=2X\) is injective. Hence \(S_2\phi=S_3\phi=0\), and \(\phi=0\).
+\end{proof}
+
+\subsection{A product state}\label{ssec:state}
+\raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:ket}}For \(p\in\{0,1\}\) and \(s\in\{1,-1\}\) let \(|p,s\rangle=2^{-1/2}(|p\rangle+s|p+2\rangle)\). Then \(X^2|p,s\rangle=s|p,s\rangle\) and \((-1)^x|p,s\rangle=(-1)^p|p,s\rangle\). \phantomsection\label{nt:Psifour}Let \(\Psi=\bigotimes_e|p_e,s_e'\rangle\), the product over all edges, where
+
+\smallskip
+\begin{itemize}
+\item \(s_e'=-1\) on every tangential edge and on one chosen outward edge \(o_v\) at each boundary vertex \(v\), and \(s_e'=1\) on all other edges;
+\item \(p_e=1\) on the horizontal edges at even height \(y\) with \(|y|\le n+1\) (in the coordinates of \(B_n\)), and \(p_e=0\) on all other edges.
+\end{itemize}
+\smallskip
+
+\begin{lemma}\label{lem:Psifour}
+We have \(W\Psi=\Psi\), and \(S_{1e,\omega}\Psi=0\) for all \(e\in\TT\) and all \(\omega\).
+\end{lemma}
+\begin{proof}
+\(W\Psi=(-1)^{\sum_{e\in\TT}p_e}\Psi\). The vertical tangential edges have \(p_e=0\), and the \(4n\) horizontal ones have heights \(\pm n\), hence all the same \(p_e\). So \(W\Psi=\Psi\).
+
+Let \(e\in\TT\). Each face containing \(e\) has two horizontal edges, at consecutive heights in \([-n-1,n+1]\), so exactly one of them has \(p=1\). On every configuration in the support of \(\Psi\) we have \(x_{e'}\equiv p_{e'}\) mod \(2\), so the face holonomy is odd. Thus both face projections annihilate \(\Psi\).
+
+Let \(v\) be a boundary vertex. The gauge transformation by \(2\) at \(v\) is \(X^2\) on each of the four edges at \(v\). If \(v\) is not a corner, these are two tangential edges, a spoke and \(o_v\). If \(v\) is a corner, they are two tangential edges, \(o_v\) and a second outward edge. In both cases the product of the four signs \(s'\) is \(-1\). So this gauge transformation maps \(\Psi\) to \(-\Psi\), and \(A_v\Psi=0\).
+
+Hence \(H_e\Psi=4\Psi\). Finally \(S_1=X(\one+X^2)\) and \(X^2|p_e,-1\rangle=-|p_e,-1\rangle\) on \(e\), so \(S_{1e}\Psi=0\). Apply \eqref{eq:freq}.
+\end{proof}
+
+\subsection{A bound for polymer gases}\label{ssec:polymer}
+\raisebox{-6pt}[0pt][0pt]{\phantomsection\label{nt:polymer}}Let \(\BB\) be a finite graph in which every vertex has at most \(\Delta\ge1\) neighbours. Call \(C,C'\subset\BB\) compatible if no element of \(C\) is equal or adjacent to an element of \(C'\), and let \(\overline C\) be the set of vertices equal or adjacent to an element of \(C\). Let \(w\) be a complex function on the nonempty connected subsets of \(\BB\), and for \(\Lambda\subset\BB\) let \(Z(\Lambda)\) be the sum, over all families of pairwise compatible connected subsets of \(\Lambda\), of the product of their weights. The empty family contributes \(1\). The induction below is the classical one of Dobrushin \cite{Dobrushin} and of Koteck\'y and Preiss \cite{KP}.
+
+\begin{lemma}\leavevmode\label{lem:polymer}
+Suppose \(|w(C)|\le\varepsilon^{|C|}\) and \(q=2^{\Delta+1}\Delta^2\varepsilon\le1/3\). Then for every \(\Lambda\subset\BB\) and \(e\in\Lambda\) we have \(Z(\Lambda\setminus\{e\})\ne0\) and
+\[
+ \Bigl|\frac{Z(\Lambda)}{Z(\Lambda\setminus\{e\})}-1\Bigr|\le\sum_{e\in C\subset\Lambda}|w(C)|\,2^{(\Delta+1)|C|}\le\frac12,
+\]
+the sum over connected \(C\).
+\end{lemma}
+\begin{proof}
+A connected set of \(m\) vertices containing \(e\) has a spanning tree, which is traversed by a closed walk from \(e\) of length \(2(m-1)\). So there are at most \(\Delta^{2(m-1)}\le\Delta^{2m}\) such sets. Hence the middle term is at most \(\sum_{m\ge1}q^m\le1/2\).
+
+We prove the first inequality by induction on \(|\Lambda|\). Sorting the families by whether one of their members contains \(e\) gives
+\[
+ Z(\Lambda)=Z(\Lambda\setminus\{e\})+\sum_{e\in C\subset\Lambda}w(C)\,Z(\Lambda\setminus\overline C).
+\]
+By the induction hypothesis, \(Z(A)\ne0\) and \(|Z(A\setminus\{f\})/Z(A)|\le2\) for every \(A\subset\Lambda\setminus\{e\}\) and \(f\in A\). Now \(\Lambda\setminus\overline C\) is obtained from \(\Lambda\setminus\{e\}\) by removing at most \((\Delta+1)|C|\) elements one at a time. Hence \(|Z(\Lambda\setminus\overline C)/Z(\Lambda\setminus\{e\})|\le2^{(\Delta+1)|C|}\). Divide the identity by \(Z(\Lambda\setminus\{e\})\).
+\end{proof}
+
+\subsection{The lower bound}\label{ssec:lower}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:four}]
+\phantomsection\label{nt:Ft}Put \(F_t=(T_tW)W\). By Lemma~\ref{lem:comm} and \(W^2=\one\),
+\[
+ F_t'=\Theta(F_t),\qquad F_0=\one,\qquad\Theta=\sum_e\Theta_e,\qquad\Theta_e(Z)=\LL_e(ZW)\,W .
+\]
+\phantomsection\label{nt:Se}Explicitly, with \(S=S_{e\alpha,\omega}\) and \(\widetilde S=WSW\),
+\[
+ \Theta_e(Z)=\sum_{\alpha,\omega}g_{e\alpha}(\omega)\Bigl(S^*Z\widetilde S-\tfrac12S^*SZ-\tfrac12Z\widetilde S^*\widetilde S\Bigr).
+\]
+The operators \(S,\widetilde S\) act on \(N_e\), so \(\Theta_e\) acts on \(N_e\) only, and \(\nn{\Theta_e}\le M\) for a uniform constant \(M\). If \(e\notin\TT\), or if \(e\in\TT\) and the coupling is \(S_2\) or \(S_3\), then \(\widetilde S=S\) by \eqref{eq:freq}, and the corresponding terms of \(\Theta_e(\one)\) vanish. Hence \(\Theta_e(\one)=0\) for \(e\notin\TT\). For \(e\in\TT\) and the coupling \(S_1\), Lemma~\ref{lem:Psifour} gives \(S\Psi=0\) and \(\widetilde S\Psi=WS\Psi=0\). Consequently
+\begin{equation}\label{eq:first}
+ \ip{\Psi}{\Theta_e(\one)\Psi}=0\qquad\text{for every edge }e.
+\end{equation}
+
+\phantomsection\label{nt:Zt}Since \(W\Psi=\Psi\),
+\[
+ Z_t:=\ip\Psi{(T_tW)\Psi}=\ip\Psi{F_t\Psi}=\sum_{m\ge0}\frac{t^m}{m!}\sum_{e_1,\dots,e_m}\ip\Psi{\Theta_{e_1}\cdots\Theta_{e_m}(\one)\Psi}.
+\]
+\phantomsection\label{nt:graph}Make the edges of the lattice into a graph \(\BB\) by joining \(e\ne e'\) if \(N_e\cap N_{e'}\ne\emptyset\). Its degrees are bounded by a uniform \(\Delta\). The set of letters of a word \(e_1\dots e_m\) splits into connected components \(C_1,\dots,C_r\). Superoperators \(\Theta_e\) with letters in different components act on disjoint sets of edges, so \(\Theta_{e_1}\cdots\Theta_{e_m}(\one)\) is the tensor product over \(i\) of the same expression for the subword with letters in \(C_i\). Since \(\Psi\) is a product over edges, the value of the word is the product of the values of the subwords. The number of interleavings of subwords of lengths \(m_i\) is \(m!/\prod m_i!\). \phantomsection\label{nt:wC}Therefore \(Z_t=Z(\BB)\) in the notation of Lemma~\ref{lem:polymer}, with
+\[
+ w(C)=\sum\frac{t^{m}}{m!}\ip\Psi{\Theta_{e_1}\cdots\Theta_{e_m}(\one)\Psi},
+\]
+the sum over all words which use every letter of \(C\) and no other. The sum of \((Mt)^m/m!\) over these words is \((e^{Mt}-1)^{|C|}\), so that \(|w(C)|\le\varepsilon^{|C|}\) with \(\varepsilon=e^{Mt}-1\). Moreover:
+\begin{itemize}
+\item \(w(C)=0\) if \(C\cap\TT=\emptyset\), since the rightmost operator in each word already annihilates \(\one\);
+\item \(|w(\{e\})|\le e^{Mt}-1-Mt\), since the term with \(m=1\) vanishes by \eqref{eq:first}.
+\end{itemize}
+
+\phantomsection\label{nt:Lami}Let \(t\) be so small that \(q=2^{\Delta+1}\Delta^2\varepsilon\le1/3\). Enumerate \(\TT=\{e_1,\dots,e_{8n}\}\) and let \(\Lambda_i=\BB\setminus\{e_1,\dots,e_i\}\). Then \(Z(\Lambda_{8n})=1\) by the first property, and
+\[
+ Z_t=\prod_{i=1}^{8n}\frac{Z(\Lambda_{i-1})}{Z(\Lambda_i)}.
+\]
+By Lemma~\ref{lem:polymer} and the counting in its proof, the \(i\)th factor differs from \(1\) by at most
+\[
+ 2^{\Delta+1}|w(\{e_i\})|+\sum_{m\ge2}q^m\le C't^2 .
+\]
+Hence for small \(t\), \(\nn{T_tW}\ge|Z_t|\ge(1-C't^2)^{8n}\ge e^{-16C'nt^2}\).
+\end{proof}
+
+\section{Groups of order two and three}\label{sec:small}
+Let \(G=\mathbb Z_d\) with \(d\in\{2,3\}\), let \(b=(k,\sigma)\ne a_0\), and write \(W_b\) as the product of the \(u_e\) in Section~\ref{sec:setting}(b). If \(\sigma\ne1\), then \(u_e\) has \(d\) distinct eigenvalues for every \(e\in\TT\). If \(\sigma=1\), then \(k\ne0\), and \(u_e\) has \(d\) distinct eigenvalues for every spoke \(e\). \phantomsection\label{nt:u}In both cases fix a ribbon edge \(e\) of this family, and let \(u\) be the product of the factors \(u_{e'}\) over the ribbon edges \(e'\in N_e\), an operator on the Hilbert space of the edges in \(N_e\). Since \(W_b\) commutes with the four checks at \(e\) and the other factors of \(W_b\) are unitaries outside \(N_e\), the operator \(u\) commutes with these checks. \phantomsection\label{nt:KK}Let
+\[
+ \KK=\{\Phi:\ [S_{e\alpha,\omega},u]\Phi=0\text{ for all }\alpha,\omega\},
+\]
+a space of functions of the edges in \(N_e\). We show that \(\KK=0\).
+
+\subsection{Reduction to one edge}\label{ssec:reduction}
+Since \(u\) commutes with the \(\Pi_m\), \eqref{eq:freq} gives \([S_{e\alpha,\omega},u]=\sum_m\Pi_{m+\omega}[S_{e\alpha},u]\Pi_m\). The terms have orthogonal ranges, and \(\sum_\omega\Pi_{m+\omega}=\one\). Hence \(\Phi\in\KK\) if and only if \([S_{e\alpha},u]\Pi_m\Phi=0\) for all \(\alpha,m\). In particular \(\KK\) is invariant under \(H_e\). \phantomsection\label{nt:uprime}Factor \(u=u_e\otimes u'\), with \(u'\) on the other edges. Then \([S_{e\alpha},u]=[S_{e\alpha},u_e]\otimes u'\). \phantomsection\label{nt:NN}Putting \(\NN=\bigcap_\alpha\ker[S_{e\alpha},u_e]\subset\ell^2(G)\), we get \(\Pi_m\Phi\in\NN\otimes\hh_{\rm rest}\) for all \(m\), \phantomsection\label{nt:rest}where \(\hh_{\rm rest}\) is the space of the edges in \(N_e\setminus\{e\}\). Hence \(\KK\subset\NN\otimes\hh_{\rm rest}\).
+
+\phantomsection\label{nt:eig}In an eigenbasis of \(u_e\), with distinct eigenvalues \(\lambda_a\), and for \(S=S_{e\alpha}\) with matrix entries \(S_{ac}\) in this basis, the matrix \([S,u_e]\) has entries \(S_{ac}(\lambda_c-\lambda_a)\), with zero diagonal. By irreducibility some coupling \(S\) has \(S_{ac}\ne0\) for some \(a\ne c\), for otherwise \(u_e\) would commute with all couplings. As \(S\) is Hermitian, the principal \(2\times2\) minor of \([S,u_e]\) on \(a,c\) is invertible. So \([S,u_e]\) has rank at least two, and \(\dim\NN\le d-2\).
+
+For \(d=2\) this gives \(\KK=0\). \phantomsection\label{nt:Q}For \(d=3\), \(\NN\) is at most a line \(\mathbb C\phi\), where \(\mathbb C\) denotes the complex numbers. If \(\KK\ne0\), then \(\KK\) contains an eigenvector of \(Q=4-H_e=A_v+A_w+B_f+B_g\), and it has the form \(\phi\otimes\Phi_1\) with \(\Phi_1\in\hh_{\rm rest}\). Lemma~\ref{lem:noproduct} excludes this.
+
+\subsection{No product eigenvectors}\label{ssec:noproduct}
+\begin{lemma}\label{lem:noproduct}
+Let \(G=\mathbb Z_3\) and \(e\) a ribbon edge. The operator \(Q=A_v+A_w+B_f+B_g\) has no eigenvector of the form \(\phi\otimes\Phi_1\) with \(\phi\) a function of \(x_e\) and \(\Phi_1\in\hh_{\rm rest}\).
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:XZ}Let \(\varpi=e^{2\pi i/3}\), \(X|x\rangle=|x+1\rangle\) and \(Z|x\rangle=\varpi^x|x\rangle\), so that \(ZX=\varpi XZ\). \phantomsection\label{nt:VC}The gauge transformation at \(v\) which raises \(x_e\) by one is \(X\otimes V_v\), with \(V_v\) acting on the other three edges at \(v\), and similarly \(X\otimes V_w\) at \(w\). The face \(f\) is satisfied if and only if \(x_e+r_f=0\), where \(r_f\) is, up to an overall sign, the contribution of the other three edges; with \(C_f\) the multiplication by \(\varpi^{r_f}\), and \(C_g\) defined in the same way for \(g\),
+\[
+ A_v=\tfrac13\sum_{m=0}^2(X\otimes V_v)^m,\qquad B_f=\tfrac13\sum_{m=0}^2(Z\otimes C_f)^m,
+\]
+and similarly for \(A_w,B_g\). Gauge transformations preserve face holonomies, so \(X\otimes V_v\) commutes with \(Z\otimes C_f\). This means \(V_vC_f=\varpi C_fV_v\), and the same holds for each of the four pairs from \(\{V_v,V_w\}\times\{C_f,C_g\}\). Also \(V_v,V_w\) commute, \(C_f,C_g\) commute, and all four have third power \(\one\). It follows that the unitaries \(V_v^{-1}V_w\) and \(C_f^{-1}C_g\) commute with each other and with \(V_v,V_w,C_f,C_g\). \phantomsection\label{nt:zz}On a joint eigenspace of these two we have \(V_w=\zeta V_v\) and \(C_g=\zeta'C_f\) with cube roots of unity \(\zeta,\zeta'\). Moreover, since \(V_vC_f=\varpi C_fV_v\), the operator \(V_v\) permutes cyclically the three eigenspaces of \(C_f\). So this joint eigenspace is isomorphic to \(\mathbb C^3\otimes\mathbb C^\mu\), for some \(\mu\), with \(V_v=X^{-1}\otimes\one\) and \(C_f=Z\otimes\one\).
+
+Since \(Q\) preserves \(\ell^2(G)\otimes\) (each joint eigenspace), each nonzero component of \(\Phi_1\) again gives an eigenvector; and writing that component as \phantomsection\label{nt:gi}\(\sum_ig_i\otimes\epsilon_i\) with a basis \(\epsilon_i\) of \(\mathbb C^\mu\), each \(\phi\otimes g_i\) is an eigenvector of the same operator on \(\mathbb C^3\otimes\mathbb C^3\). \phantomsection\label{nt:ab}So it suffices to treat the following. Let \(\mathbf a=X\otimes X^{-1}\) and \(\mathbf b=Z\otimes Z\); these commute. The operator becomes
+\[
+ Q=[\mathbf a=1]+[\mathbf a=\gamma_1]+[\mathbf b=1]+[\mathbf b=\gamma_2],
+\]
+where \([\,\cdot\,]\) denotes a spectral projection, \(\gamma_1=\zeta^{-1}\) and \(\gamma_2=\zeta'^{-1}\). We must show that \(Q\) has no eigenvector \(\chi=\phi\otimes g\) with \(\phi,g\ne0\).
+
+\phantomsection\label{nt:Phipq}The pair \((\mathbf a,\mathbf b)\) has nine one-dimensional joint eigenspaces, spanned by
+\[
+ \Phi_{pq}=3^{-1/2}\sum_x\varpi^{-px}|x,q-x\rangle,
+\]
+with eigenvalues \((\varpi^p,\varpi^q)\). Each \(\Phi_{pq}\) is maximally entangled, so \(|\ip{\Phi_{pq}}{\chi}|^2\le\nn\chi^2/3\). Hence at least three of these coefficients are nonzero, and the corresponding \((p,q)\) lie in one level set of the eigenvalue of \(Q\). \phantomsection\label{nt:level}That eigenvalue has the form \(f_1(p)+f_2(q)\). Here \(f_1(p)=[\varpi^p=1]+[\varpi^p=\gamma_1]\) takes one value at two points of \(\mathbb Z_3\) and another at a third point \(p_*\), the difference \(D_1=f_1(p_*)-f_1(\text{other})\) being \(2\) (if \(\gamma_1=1\)) or \(-1\) (otherwise). The same holds for \(f_2\), with \(q_*\) and \(D_2\). Since \(D_1,D_2\) and \(D_1+D_2\) are nonzero, the only level sets with at least three points are
+\begin{itemize}
+\item the \emph{rectangle} \(\{p\ne p_*,\ q\ne q_*\}\);
+\item if \(D_1=D_2\), the \emph{cross}, where exactly one of \(p=p_*\), \(q=q_*\) holds.
+\end{itemize}
+Applying \(\one\otimes X^iZ^j\) with suitable \(i,j\), which preserves product vectors and shifts \(p,q\), we may assume \(p_*=q_*=0\). \phantomsection\label{nt:PR}Let \(P=[\mathbf a=1]\) and \(R=[\mathbf b=1]\). Identifying \(\chi(x,y)=\phi(x)g(y)\),
+\[
+ R\chi(x,y)=[x+y=0]\,\chi(x,y),\qquad P\chi(x,y)=\tfrac13h_0(x+y),\qquad h_0=\phi*g ,
+\]
+where \(h_0(s)=\sum_x\phi(x)g(s-x)\) is the convolution.
+
+\emph{Rectangle.} Here \(P\chi=R\chi=0\). The first means \(\phi*g=0\), that is, \(\hat\phi\,\hat g=0\) for the \phantomsection\label{nt:fourier}Fourier transforms \(\hat f(m)=\sum_xf(x)\varpi^{-mx}\), so that, with \(\supp\) the support, \(|\supp\hat\phi|+|\supp\hat g|\le3\). The second means \(\phi(x)g(-x)=0\), so \(|\supp\phi|+|\supp g|\le3\). But every \(f\ne0\) on \(\mathbb Z_3\) has \(|\supp f|+|\supp\hat f|\ge4\): this is clear if \(|\supp f|\) is \(1\) or \(3\), and if \(\supp f=\{x_1,x_2\}\) then \(\hat f(m)=f(x_1)\varpi^{-mx_1}+f(x_2)\varpi^{-mx_2}\) vanishes for at most one \(m\). Adding the two inequalities gives \(8\le6\), a contradiction.
+
+\emph{Cross.} Here \(PR\chi=0\) and \(\chi=P\chi+R\chi\). Since \(PR\chi(x,y)=\frac13[x+y=0]h_0(0)\), the first gives \(h_0(0)=0\). \phantomsection\label{nt:cs}The second gives, for \(s\ne0\),
+\[
+ \phi(x)g(s-x)=c_s:=\tfrac13h_0(s)\qquad\text{for all }x .
+\]
+If \(c_1=c_2=0\), then \(\chi\) is supported on \(x+y=0\), so \(\phi\) and \(g\) are supported at single points \(x_0\) and \(-x_0\), and \(h_0(0)=\phi(x_0)g(-x_0)\ne0\). If some \(c_s\ne0\), then \(\phi\) and \(g\) have no zeros, so \(c_1,c_2\ne0\) and \(g(1-x)/g(2-x)=c_1/c_2\) for all \(x\). Hence \(g(y)=g(0)\rho^y\) with \(\rho^3=1\), then \(\phi(x)=c\rho^x\) with \(c\ne0\), and \(h_0(0)=\sum_y\phi(y)g(-y)=3cg(0)\ne0\). Both cases contradict \(h_0(0)=0\).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:small}}\label{ssec:proofsmall}
+\begin{proof}
+We have shown that \(\KK=0\). Take \(N\ge n/C\) edges \(e_1,\dots,e_N\) of the family chosen above, far enough apart that no set \(N_{e'}\) meets two of the sets \(N_{e_j}\). By Lemma~\ref{lem:comm}, \(T_tW_b=e^{t\Ld}W_b\). Apply Lemma~\ref{lem:product} with \(\hh_j\) the space of the edges in \(N_{e_j}\), the jumps \(g_{e_j\alpha}(\omega)^{1/2}S_{e_j\alpha,\omega}\), which are exact summands of \(\LL_{e_j}\), with \(u_j\) the operator \(u\) at \(e_j\), with \(Y'\) the product of the remaining factors of \(W_b\), and with \(l=1\). The other edge terms are distributed into \(\GG_0\) and the \(\Lambda_j\) according to whether they meet \(N_{e_j}\); a bounded number meet each, so the completely bounded norms are uniformly bounded. By Lemma~\ref{lem:criterion} and \(\KK=0\), condition \eqref{eq:P} holds. There are finitely many possibilities for the bath types, the label and the position of \(N_{e_j}\) relative to the ribbon, so \(\delta\) can be chosen uniformly. Lemma~\ref{lem:product} gives \eqref{eq:linear}.
+\end{proof}
+
+\section{Low temperature and central elements}\label{sec:further}
+
+\begin{lemma}\label{lem:cold}
+Let the rates be any nonnegative numbers, and put
+\[
+ \Gamma_{\rm up}=\sum_{e,\alpha}\sum_{\omega>0}\omega\,g_{e\alpha}(\omega)\nn{S_{e\alpha,\omega}}^2 ,
+\]
+a sum over the upward rates of the nonzero components. For every finite group \(G\), every label \(b\), every \(n\) and every \(t\ge0\),
+\[
+ \nn{T_tW_b}\ge1-2\Gamma_{\rm up}t .
+\]
+In particular \(\nn{T_tW_b}=1\) if all upward rates vanish, as at \(\beta=\infty\).
+\end{lemma}
+\begin{proof}
+If \([H,S]=\omega S\), then \(H\) commutes with \(S^*S\) and \(S^*HS=S^*S(H+\omega)\), so that \(\DD[S](H)=\omega S^*S\). Hence \(\LL(H)\le\Gamma_{\rm up}\one\) and \(T_tH\le H+\Gamma_{\rm up}t\one\). Let \(\Phi\) be a unit vector with \(H\Phi=0\), for instance the normalized gauge average of the configuration with all values \(1\), let \(\rho_t\) be the state at time \(t\) started from \(\Phi\), let \(\operatorname{Tr}\) be the trace, and let \(P\) be the projection onto \(\ker H\). Then \(\operatorname{Tr}\rho_tH=\ip\Phi{(T_tH)\Phi}\le\Gamma_{\rm up}t\).
+
+Every \(\Phi'\in\ker H\) satisfies \(W_b\Phi'=\Phi'\) \cite[Section~3]{Charge}. Indeed, as a function of the configuration, \(\Phi'\) is supported on configurations which are flat on \(B_n\), so that \(h(y)=1\), and it is invariant under the gauge transformations at the interior vertices of \(B_n\), whose star checks are all present. For such a configuration \(x\) let \(h_v\) be the holonomy in \(B_n\) from the base point to \(v\). The gauge transformation \((h_vkh_v^{-1})_v\) on the edges of \(B_n\) fixes \(x\). It is the product of the boundary transformation in \(U(y,k)\) and a transformation at interior vertices, so the former moves \(x\) as the inverse of the latter does. Hence \(Q_yU(y,k)\Phi'=Q_y\Phi'\) for \(k\in K\), and \eqref{eq:W} gives \(W_b\Phi'=\Phi'\).
+
+By \cite[Section~3]{Charge}, \(W_b\) commutes with every check and \(\nn{W_b}\le1\). So \(W_b\) commutes with \(P\), and \(PW_bP=P\). Since \(\one-P\le H\),
+\[
+ \operatorname{Re}\ip{\Phi}{(T_tW_b)\Phi}=\operatorname{Tr}\rho_tP+\operatorname{Re}\operatorname{Tr}\rho_t(\one-P)W_b(\one-P)
+ \ge1-2\operatorname{Tr}\rho_t(\one-P)\ge1-2\Gamma_{\rm up}t,
+\]
+where \(\operatorname{Re}\) is the real part. Finally \(\nn{T_tW_b}\le1\). The sum \(\Gamma_{\rm up}\) runs over all edges of the ambient lattice, so this bound, unlike the constants of Section~\ref{sec:setting}, is not uniform in the ambient lattice.
+\end{proof}
+
+\begin{theorem}\label{th:central}
+Let \(z\ne1\) be in the centre of \(G\), let \(p\) be its order, and let \(k=|G:\langle z\rangle|\ge2\) be the index of the subgroup \(\langle z\rangle\) generated by \(z\). There are a homogeneous bath satisfying the hypotheses of Section~\ref{sec:setting} and constants \(C,t_0,n_0>0\), independent of \(n\) and of the ambient lattice, such that the label \(b=(\{z\},\mathrm{triv})\) satisfies
+\[
+ \nn{T_tW_b}\ge e^{-Cnt^k}\qquad(0\le t\le t_0,\ n\ge n_0).
+\]
+\end{theorem}
+\begin{proof}
+\emph{Bath.} Put \(\mathsf H=\langle z\rangle\), choose representatives \(r_1=1,\dots,r_k\) of the cosets of \(\mathsf H\), and call \(\mathsf Hr_i\) the level \(i\). Let \(\mathsf X=\sum_{h\in\mathsf H}|zhr_k\rangle\langle hr_k|\), the translation by \(z\) on level \(k\). On every edge take as couplings the diagonal matrix with value \(i\) on level \(i\); the matrix \(\sum_{i<k}\sum_{h\in\mathsf H}|hr_{i+1}\rangle\langle hr_i|\) plus its adjoint; the matrices \(\mathsf X+\mathsf X^*\) and \(i(\mathsf X-\mathsf X^*)\), omitting the second if it vanishes; and \(S=|r_k\rangle\langle r_k|\), with any positive rates satisfying detailed balance. The couplings other than \(S\) commute with the translation \(x\mapsto zx\) and change the level by at most one. The matrix \(S\) vanishes on the levels below \(k\). The bath is irreducible. Let \(T\) commute with all couplings. The first coupling shows that \(T\) preserves each level. Identifying every level with \(\mathsf H\) by \(hr_i\mapsto h\), the second shows that \(T\) has the same block \(T_0\) on each level, the next ones that \(T_0\) commutes with the translations of \(\mathsf H\), and \(S\) that \(T_0\delta_1\) is a multiple of \(\delta_1\). Hence \(T_0\) is a scalar.
+
+\emph{Label and vector.} Since \(z\) is central, \(U(y,z)\) has the value \(z\) at every boundary vertex, for every \(y\). So \(W=W_b=\sum_yQ_yU(y,z)\) is a tensor product of translations by \(z\) or \(z^{-1}\) on the spokes, and it commutes with all checks. Let \(v_0\) be the centre of \(B_n\), let \(U_v\) be the gauge transformation by \(z\) at \(v\), and let \(\varpi_p=e^{2\pi i/p}\). For integers \(c_e\) put \(\Psi=\bigotimes_e p^{-1/2}\sum_{j<p}\varpi_p^{-jc_e}|z^j\rangle\). Then \(U_v\Psi=\varpi_p^{n_v}\Psi\), where \(n_v\) is the sum of \(c_e\) over the edges ending at \(v\) minus the sum over the edges starting at \(v\). Take \(c_e=0\) off a spanning tree of the lattice rooted at \(v_0\) and solve from the leaves so that \(n_v=1\) modulo \(p\) for all \(v\ne v_0\). Then \(A_v\Psi=A_vU_v\Psi=\varpi_pA_v\Psi\), so that \(A_v\Psi=0\) for \(v\ne v_0\). Moreover \(W\Psi=\lambda\Psi\) with \(|\lambda|=1\).
+
+\emph{Levels.} For nonnegative integers \(j=(j_e)_e\) let \(V_j\) be the space of vectors \(\xi\) supported on configurations with every \(x_e\) in a level at most \(j_e+1\) and satisfying \(U_v\xi=\varpi_p\xi\) for all \(v\ne v_0\). So \(\Psi\in V_0\). Let the edge \(e\) not contain \(v_0\). The star projections at its ends vanish on \(V_j\), by the same identity, and its face projections preserve \(V_j\), so the \(\Pi_m\) belonging to \(e\) preserve \(V_j\). The couplings other than \(S\) commute with every \(U_v\). Hence, by \eqref{eq:freq}, their components on \(e\) map \(V_j\) into the space with \(j_e\) raised by one, and the components of \(S\) on \(e\) vanish on \(V_j\) if \(j_e\le k-2\). Consequently, if \(Q\) is a product of at most \(k-1\) components of couplings on edges not containing \(v_0\), then \(Q\Psi\in V_j\), where \(j_e\) is the number of factors of \(Q\) on \(e\).
+
+\emph{Short words vanish.} Let \(m\le k-1\), let \(e_1,\dots,e_m\) not contain \(v_0\), and let \(Y=\LL_{e_m}(W)\). By Lemma~\ref{lem:comm}, \(Y=0\) if \(e_m\) is not a spoke, and if it is, only \(S\) contributes, since the other couplings commute with \(W\). For a component \(R\) of \(S\) on \(e_m\) and vectors \(\xi,\xi'\),
+\[
+ \ip{\xi}{(R^*WR-\tfrac12R^*RW-\tfrac12WR^*R)\xi'}
+ =\ip{R\xi}{WR\xi'}-\tfrac12\ip{R\xi}{RW\xi'}-\tfrac12\ip{RW^*\xi}{R\xi'} .
+\]
+This is zero if \(R\xi=RW^*\xi=0\), and also if \(R\xi'=RW\xi'=0\). Since \(W\) and \(W^*\) preserve \(V_j\), it follows that \(\ip{\xi}{Y\xi'}=0\) if \(\xi\) or \(\xi'\) lies in some \(V_j\) with \(j_{e_m}\le k-2\). Now \(\LL_{e_1}\cdots\LL_{e_{m-1}}(Y)\) is a linear combination of terms \(Q^*YQ'\), where \(Q,Q'\) are products of components with \(2(m-1)\) factors together. One of \(Q,Q'\) has at most \(m-1\le k-2\) factors, so that \(Q\Psi\) or \(Q'\Psi\) lies in some \(V_j\) with \(j_{e_m}\le k-2\). Hence \(\ip{\Psi}{\LL_{e_1}\cdots\LL_{e_m}(W)\Psi}=0\).
+
+\emph{Expansion.} Put \(F_t=(T_tW)W^*\) and \(\Theta_e(Z)=\LL_e(ZW)W^*\). Then \(F_t'=\sum_e\Theta_e(F_t)\), \(F_0=\one\), the map \(\Theta_e\) acts on \(N_e\) only, and \(\nn{\Theta_e}\le M\) for a uniform constant \(M\). Moreover \(\Theta_{e_1}\cdots\Theta_{e_m}(\one)=\bigl(\LL_{e_1}\cdots\LL_{e_m}(W)\bigr)W^*\) and \(W^*\Psi=\overline\lambda\Psi\). Since \(\Psi\) is a product over edges, \(\ip{\Psi}{F_t\Psi}\) is, as in Section~\ref{ssec:lower}, the polymer gas of Lemma~\ref{lem:polymer} on the graph \(\BB\), with the weights \(w(C)\) formed from these \(\Theta_e\) and this \(\Psi\); and its modulus is at most \(\nn{T_tW}\). Here \(|w(C)|\le(e^{Mt}-1)^{|C|}\), and \(w(C)=0\) if \(C\) contains no spoke, since \(\Theta_e(\one)=0\) if \(e\) is not a spoke. A connected \(C\) with \(|C|\le k-1\) which contains a spoke stays within a distance depending only on \(k\) of the boundary of \(B_n\). So for \(n\ge n_0\) none of its edges contains \(v_0\), and all words of length at most \(k-1\) with letters in \(C\) have value zero. Hence \(|w(C)|\le C't^k\) for such \(C\) and \(t\le1\). Take \(t\) so small that \(q=2^{\Delta+1}\Delta^2(e^{Mt}-1)\le1/3\), and remove the \(8n-4\) spokes one at a time, as in Section~\ref{ssec:lower}; for what remains the partition function is \(1\). By Lemma~\ref{lem:polymer}, the factor belonging to a spoke \(e\) differs from \(1\) by at most
+\[
+ \sum_{e\in C,\,|C|<k}|w(C)|\,2^{(\Delta+1)|C|}+\sum_{m\ge k}q^m\le C''t^k .
+\]
+Hence for small \(t\), \(\nn{T_tW}\ge(1-C''t^k)^{8n-4}\ge e^{-16C''nt^k}\).
+\end{proof}
+
+\begin{remark}
+An element \(z\) as in Theorem~\ref{th:central} exists exactly if the centre of \(G\) is not trivial and \(G\) is not cyclic of prime order. Since \(k\ge2\), the theorem then excludes every estimate \(\nn{T_tW_b}\le Ae^{-cn\min(t,1)}\) with constants \(A,c>0\) independent of \(n\), by the argument following Theorem~\ref{th:four}. If \(k\ge3\), it also excludes the bound \(\exp\{-cn\min(t^2,1)\}\), which together with the lower bound would give \(ct^2\le Ct^k\) for all small \(t>0\).
+\end{remark}
+
+\section{Every group of order at least four}\label{sec:perfect}
+We prove Theorem~\ref{th:all}. \phantomsection\label{nt:kappa}In this section \(\sigma\ne\mathrm{triv}\) is an irreducible representation of \(G\) of dimension \(\kappa\), taken unitary, \(b=(\{1\},\sigma)\) and \(W=W_b\). By \eqref{eq:W}, \(W\) is multiplication by \(\chi_\sigma(h)/\kappa\), where \(h\) is the holonomy around the boundary of \(B_n\). It is a function of the values on \(\TT\), commutes with every check, and \(\nn W\le1\). Most groups are covered by Theorem~\ref{th:perfect}; the remaining ones are treated in Lemma~\ref{lem:ptwo}.
+
+\phantomsection\label{nt:perfbath}\emph{The bath.} On every edge take the point projections \(|a\rangle\langle a|\), \(a\in G\), and \(S_0=|\mathbf u\rangle\langle\mathbf u|\), where \(\mathbf u=d^{-1/2}\sum_{a\in G}|a\rangle\), with any positive rates satisfying detailed balance. It is homogeneous and irreducible: a matrix \(M\) commuting with the point projections is diagonal, and if also \(MS_0=S_0M\), then \(M\mathbf u=\ip{\mathbf u}{M\mathbf u}\mathbf u\), so that \(M\) is a scalar. The bath does not depend on \(\sigma\) or \(n\).
+
+\begin{theorem}\label{th:perfect}
+Suppose that \(G\) has two different irreducible representations \(\pi_1,\pi_2\), neither of them equal to \(\mathrm{triv}\), \(\sigma\) or \(\overline\sigma\). For the bath above there are \(C,t_0>0\), independent of \(n\) and of the ambient lattice, with
+\[
+ \nn{T_tW_b}\ge(2\kappa)^{-1}e^{-Cnt^2}\qquad(0\le t\le t_0,\ n\ge1).
+\]
+\end{theorem}
+
+\subsection{The test vector}\label{ssec:ptest}
+\phantomsection\label{nt:theta}Put \(\theta=\chi_{\pi_1}/\dim\pi_1-\chi_{\pi_2}/\dim\pi_2\). This is a nonzero class function with \(\theta(1)=0\), and for all \(c\in G\) and all matrix entries \(\sigma_{ij}\) of \(\sigma\),
+\begin{equation}\label{eq:psum}
+ \sum_{x\in G}\theta(cx)f(x)=0\qquad\text{for }f=1,\ \sigma_{ij},\ \overline{\sigma_{ij}} .
+\end{equation}
+Indeed, substitute \(y=cx\) and expand \(f(c^{-1}y)\) by the homomorphism property. What remains are the matrices \(\sum_y\theta(y)\pi(y)\), with \(\pi=\mathrm{triv},\sigma,\overline\sigma\). Since \(\theta\) is a class function, each is a scalar, and its trace vanishes by orthogonality of characters, \(\pi_1,\pi_2\) being different from \(\overline\pi\).
+
+We use \(\TT'\), \(F_e^{\rm in},F_e^{\rm out}\), \(h_e^{\rm in},h_e^{\rm out}\) and \(o_v\) as in Section~\ref{sec:fail}; for \(n=1\) the set \(\TT'\) is empty. \phantomsection\label{nt:varphi}Choose \(\varphi:G\to\mathbb C\) with \(\sum_x\varphi(x)=0\) and \(\nn\varphi_{\ell^2}=1\), and let
+\[
+ \Psi(x)=\mathsf c\prod_{v\in\partial B_n}\varphi(x_{o_v})\prod_{e\in\TT'}[h_e^{\rm in}=h_e^{\rm out}]\,\theta(h_e^{\rm in}x_e),
+\]
+with \(\mathsf c>0\) normalizing.
+
+\phantomsection\label{nt:U}\emph{A change of variables.} For \(e\in\TT'\) let \(e^{\rm in},e^{\rm out}\) be the edges of \(F_e^{\rm in},F_e^{\rm out}\) parallel to \(e\). Each lies in no other of the faces \(F_r^{\rm in},F_r^{\rm out}\), \(r\in\TT'\), is not in the ribbon, and is none of the \(o_v\). Hence the map \(x\mapsto\xi\) which replaces \(x_{e^{\rm in}}\) by \(\xi_{e^{\rm in}}=h_e^{\rm in}x_e\) and \(x_{e^{\rm out}}\) by \(\xi_{e^{\rm out}}=h_e^{\rm out}(h_e^{\rm in})^{-1}\), for all \(e\in\TT'\), and keeps all other values, is a bijection of configurations. Let \(\mathsf U|x\rangle=|\xi(x)\rangle\). Then \(\Psi'=\mathsf U\Psi\) is a \emph{product} vector: it is \(\varphi\) on every \(o_v\), proportional to \(\theta\) on every \(e^{\rm in}\), the point function at \(1\) on every \(e^{\rm out}\), and the normalized constant on all other edges. In particular \(\Psi\ne0\), and under \(|\Psi'|^2\) the values on \(\TT\) are independent and uniformly distributed. Also \(\mathsf UW\mathsf U^*=W\). Hence \(h\) is uniformly distributed, and \(\nn{W\Psi}=1/\kappa\) by orthogonality of characters.
+
+\begin{lemma}\label{lem:pfirst}
+\(\ip{W\Psi}{(\LL_eW)\Psi}=0\) if \(e\in\TT'\), and \(\LL_eW=0\) if \(e\notin\TT\).
+\end{lemma}
+\begin{proof}
+The second claim is Lemma~\ref{lem:comm}, since all couplings on \(e\notin\TT\) commute with \(W\). Let \(e\in\TT'\). The point projections commute with \(W\), so only the components \(S=S_{0,\omega}\) of \(S_0\) on \(e\) contribute.
+
+Let \(v\in\partial B_n\). A gauge transformation at \(v\) conjugates or keeps each \(h_r^{\rm in}x_r\) and \(h_r^{\rm out}x_r\), both in the same way, so it keeps \([h_r^{\rm in}=h_r^{\rm out}]\,\theta(h_r^{\rm in}x_r)\). Among the values \(x_{o_{v'}}\) it changes only \(x_{o_v}\), by a translation. Since \(\sum\varphi=0\), we get \(A_v\Psi=0\). On the support of \(\Psi\) both face holonomies at \(e\) equal an element where \(\theta\ne0\), which is therefore not \(1\). So the two face projections of \(e\) annihilate \(\Psi\). As \(W\) commutes with the checks, \(H_e\Psi=4\Psi\) and \(H_eW\Psi=4W\Psi\).
+
+As a function of \(x_e\) alone, \(\Psi\) is a multiple of \(\theta(h_e^{\rm in}x_e)\), since no other factor contains \(x_e\): each face \(F_r^{\rm in},F_r^{\rm out}\), \(r\in\TT'\), contains only one edge of \(\TT\). The holonomy \(h\) has the form \(a_1x_e^{\pm1}a_2\) with \(a_1,a_2\) independent of \(x_e\), so that \(\chi_\sigma(h)\) is a combination of the \(\sigma_{ij}(x_e)\), or of their conjugates. By \eqref{eq:psum}, both \(\Psi\) and \(W\Psi\) sum to zero over \(x_e\), that is, \(S_0\Psi=0=S_0W\Psi\) on \(e\). By \eqref{eq:freq}, \(S\Psi=\Pi_{4+\omega}S_0\Psi=0\) and likewise \(SW\Psi=0\). Hence
+\[
+ \ip{W\Psi}{\DD[S](W)\Psi}=\ip{SW\Psi}{WS\Psi}-\tfrac12\ip{SW\Psi}{SW\Psi}-\tfrac12\ip{W\Psi}{WS^*S\Psi}=0.\qedhere
+\]
+\end{proof}
+
+\subsection{Factorization}\label{ssec:pfactor}
+\phantomsection\label{nt:Ntilde}For an edge \(e\) let \(\widetilde N_e\) consist of \(N_e\) and of all edges of \(F_r^{\rm in}\) and \(F_r^{\rm out}\) for those \(r\in\TT'\) (call them \emph{touched}) for which \(N_e\) contains an edge of one of these two faces. Put \(\LL'_e(Y)=\mathsf U\,\LL_e(\mathsf U^*Y\mathsf U)\,\mathsf U^*\).
+
+\begin{lemma}\label{lem:psupp}
+The jumps of \(\LL'_e\) act on \(\widetilde N_e\) only.
+\end{lemma}
+\begin{proof}
+The substitutions belonging to different \(r\in\TT'\) commute, because each changes only the values on \(r^{\rm in},r^{\rm out}\), using values on the two faces of \(r\). \phantomsection\label{nt:UV}Hence \(\mathsf U=\mathsf U_1\mathsf V\), where \(\mathsf U_1\) performs those of the touched \(r\) and \(\mathsf V\) the others. Both the changed values and the values used by \(\mathsf V\) lie off \(N_e\). So \(\mathsf V\) commutes with every operator \(S\) on \(N_e\), and \(\mathsf US\mathsf U^*=\mathsf U_1S\mathsf U_1^*\). The unitary \(\mathsf U_1\) acts on the edges of the faces of the touched \(r\), which belong to \(\widetilde N_e\).
+\end{proof}
+
+\phantomsection\label{nt:BBprime}Let \(\BB'\) be the graph whose vertices are the edges of the lattice, with \(e\ne e'\) adjacent if an edge of \(\widetilde N_e\) and an edge of \(\widetilde N_{e'}\) coincide or have a common vertex. Its degrees are bounded by a uniform \(\Delta\ge1\). For a word \(\mathbf e=e_1\dots e_m\) of edges put \(\LL_{\mathbf e}=\LL_{e_1}\cdots\LL_{e_m}\) and
+\[
+ \operatorname{val}(\mathbf e)=\kappa^2\ip{W\Psi}{(\LL_{\mathbf e}W)\Psi}=\kappa^2\ip{W\Psi'}{(\LL'_{\mathbf e}W)\Psi'} .
+\]
+The empty word has value \(1\).
+
+\begin{lemma}\label{lem:pfac}
+Let \(C_1,\dots,C_s\) be nonempty sets of edges, no element of one being equal or adjacent in \(\BB'\) to an element of another. Let \(\mathbf e_i\) use exactly the letters of \(C_i\), and let \(\mathbf e\) be an interleaving of \(\mathbf e_1,\dots,\mathbf e_s\). Then \(\operatorname{val}(\mathbf e)=\prod_i\operatorname{val}(\mathbf e_i)\).
+\end{lemma}
+\begin{proof}
+\phantomsection\label{nt:Lamperf}Let \(s\ge2\), \(\Lambda_i=\bigcup_{e\in C_i}\widetilde N_e\) and \(\TT_i=\TT\cap\Lambda_i\). By Lemma~\ref{lem:psupp}, maps \(\LL'_e\) belonging to different \(C_i\) act on disjoint sets of edges and commute. If some \(\TT_i\) is empty, apply \(\LL'_{\mathbf e_i}\) first: its rightmost letter gives \(0\), since its jumps commute with \(W\). Then both sides vanish. So let all \(\TT_i\) be nonempty.
+
+\phantomsection\label{nt:pid}\emph{An identity.} For a word \(\mathbf f\) let \(\mathcal T\) be the intersection of \(\TT\) with the union of the sets \(\widetilde N_e\) over the letters \(e\) of \(\mathbf f\), and suppose \(\emptyset\ne\mathcal T\ne\TT\). Going round the boundary of \(B_n\), let \(I_1,\dots,I_q\) be the maximal runs of consecutive edges in \(\mathcal T\) and \(J_1,\dots,J_q\) the gaps, \(J_a\) following \(I_a\). Let \(h_P\) be the holonomy along a run or gap \(P\). Then
+\[
+ W=\kappa^{-1}\operatorname{tr}\bigl(\sigma(h_{J_q})\sigma(h_{I_q})\cdots\sigma(h_{J_1})\sigma(h_{I_1})\bigr)=\kappa^{-1}\sum_p\mu_p\,\nu_p ,
+\]
+where \(p=(p_1,\dots,p_q)\) with \(p_a\) a pair of matrix indices, \(\nu_p=\prod_a\sigma(h_{I_a})_{p_a}\), and \(\mu_p=\prod_a\sigma(h_{J_a})_{p'_a}\), where \(p\mapsto p'=(p'_1,\dots,p'_q)\) is a bijection (\(p'_a\) consists of the second index of \(p_{a+1}\) and the first of \(p_a\), indices \(a\) read modulo \(q\)). No letter acts on the gap variables, and in \(\Psi'\) they are independent and uniform. Hence each \(\sigma(h_{J_a})\) is distributed as \(\sigma(g_a)\) with independent uniform \(g_a\in G\), and Schur orthogonality gives \(\ip{\Psi'}{\overline{\mu_{\tilde p}}\,\mu_p\Psi'}=\kappa^{-q}\delta_{p\tilde p}\). Therefore
+\begin{equation}\label{eq:pid}
+ \operatorname{val}(\mathbf f)=\kappa^{-q}\sum_p\ip{\Psi'}{\nu_p^*\,\LL'_{\mathbf f}(\nu_p)\,\Psi'} .
+\end{equation}
+
+\emph{Conclusion.} Apply \eqref{eq:pid} to \(\mathbf e\). Here \(\mathcal T=\bigcup\TT_i\), and edges of different \(\TT_i\) have no common vertex; hence \(\mathcal T\ne\TT\), and every run lies in a single \(\TT_i\). So \(\nu_p\) is a product of factors \(\nu^{(i)}\) on the \(\TT_i\), and \(\LL'_{\mathbf e}(\nu_p)=\prod_i\LL'_{\mathbf e_i}(\nu^{(i)})\), the factors acting on disjoint sets. Since \(\Psi'\) is a product vector, the right side of \eqref{eq:pid} factorizes over \(i\). The factor belonging to \(i\) is the right side of \eqref{eq:pid} for \(\mathbf e_i\), whose runs are exactly the runs inside \(\TT_i\). Hence it equals \(\operatorname{val}(\mathbf e_i)\).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{th:perfect}}\label{ssec:pproof}
+\begin{proof}
+\phantomsection\label{nt:Zperf}By Lemma~\ref{lem:comm},
+\[
+ Z_t:=\kappa^2\ip{W\Psi}{(T_tW)\Psi}=\sum_{m\ge0}\frac{t^m}{m!}\sum_{|\mathbf e|=m}\operatorname{val}(\mathbf e),
+\]
+an absolutely convergent series. For connected \(C\subset\BB'\) let \(w(C)\) be the sum of \(t^{|\mathbf e|}\operatorname{val}(\mathbf e)/|\mathbf e|!\) over all words \(\mathbf e\) whose set of letters is \(C\). Split the letters of a word into the connected components of its letter set. By Lemma~\ref{lem:pfac}, and since there are \(m!/\prod m_i!\) interleavings of words of lengths \(m_i\), \(Z_t\) is the partition function \(Z(\BB')\) of Lemma~\ref{lem:polymer} with these weights. Since \(\nn{W\Psi}=1/\kappa\), we have \(|\operatorname{val}(\mathbf e)|\le\kappa M_0^{|\mathbf e|}\), so that \(|w(C)|\le\kappa(e^{M_0t}-1)^{|C|}\le\varepsilon^{|C|}\) with \(\varepsilon=\kappa(e^{M_0t}-1)\). By Lemma~\ref{lem:pfirst}:
+\begin{itemize}
+\item \(w(C)=0\) if \(C\cap\TT=\emptyset\), since the rightmost letter of each word annihilates \(W\);
+\item \(|w(\{e\})|\le\kappa(e^{M_0t}-1-M_0t)\) for \(e\in\TT'\), since the term with one letter vanishes.
+\end{itemize}
+\phantomsection\label{nt:perfend}Take \(t\) so small that \(q=2^{\Delta+1}\Delta^2\varepsilon\le1/3\), and remove the \(8n\) edges of \(\TT\) from \(\BB'\) one at a time. The partition function of what remains is \(1\). Thus \(Z_t\) is a product of \(8n\) ratios as in Lemma~\ref{lem:polymer}, say \(1+r_e\), \(e\in\TT\). By that lemma and the counting in its proof, \(|r_e|\le2^{\Delta+1}|w(\{e\})|+\sum_{m\ge2}q^m\le Kt^2\) for \(e\in\TT'\), and \(|r_e|\le\sum_{m\ge1}q^m\le Kt\) for the eight edges of \(\TT\setminus\TT'\), with \(K\) uniform. Hence for small \(t\)
+\[
+ |Z_t|\ge(1-Kt^2)^{8n-8}(1-Kt)^8\ge\tfrac12e^{-16Knt^2}.
+\]
+Finally \(|Z_t|\le\kappa^2\nn{W\Psi}\,\nn{T_tW}\,\nn\Psi=\kappa\nn{T_tW}\).
+\end{proof}
+
+\subsection{The remaining groups}\label{ssec:premaining}
+\begin{lemma}\label{lem:ptwo}
+Let \(d\ge4\) and let \(\psi\) be a character of \(G\) of order two. For the bath of Section~\ref{sec:fail} and the label \(b=(\{1\},\psi)\) there are \(C,t_0>0\), independent of \(n\) and of the ambient lattice, with \(\nn{T_tW_b}\ge\frac12e^{-Cnt^2}\) for \(0\le t\le t_0\) and \(n\ge1\).
+\end{lemma}
+\begin{proof}
+Take \(\sigma=\psi\), so that \(\kappa=1\), and the vector \(\Psi\) of \eqref{eq:test}. Since \(\psi^{-1}=\psi\), its factors on \(\TT'\), which is empty for \(n=1\), are \([h_e^{\rm in}=h_e^{\rm out}]\,\theta(h_e^{\rm in}x_e)\) with \(\theta=1-\psi\), and \(\theta(1)=0\). Thus it has the form used in Section~\ref{ssec:ptest}, with \(\varphi=d^{-1/2}\psi\), and \(\Psi'=\mathsf U\Psi\) is a product vector under which the values on \(\TT\) are independent and uniform. By Lemma~\ref{lem:test}, the couplings on \(\EE^\perp\) annihilate \(\Psi\) and \(W\Psi\) on every \(e\in\TT'\), and the point projections commute with \(W\). So the conclusion of Lemma~\ref{lem:pfirst} holds. Lemmas~\ref{lem:psupp} and~\ref{lem:pfac} do not use the bath beyond the fact that its jumps on \(e\) act on \(N_e\) and commute with \(W\) if \(e\notin\TT\), and the proof in Section~\ref{ssec:pproof} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:all}]
+Suppose first that \(G\) has at least five conjugacy classes, and take any \(\sigma\ne\mathrm{triv}\). At least two of the irreducible representations of \(G\) differ from \(\mathrm{triv}\), \(\sigma\) and \(\overline\sigma\), so Theorem~\ref{th:perfect} applies. A group of order at least four with at most four conjugacy classes is one of \(\mathbb Z_4\), \(\mathbb Z_2\times\mathbb Z_2\), \(S_3\), the dihedral group of order ten and the alternating group \(A_4\) \cite[Examples~B.3 and~B.4]{Conrad}. All but \(A_4\) have a character of order two, so Lemma~\ref{lem:ptwo} applies. For \(A_4\) apply Theorem~\ref{th:perfect} with \(\sigma\) the representation of dimension three and \(\pi_1,\pi_2\) the two nontrivial characters. This gives the lower bound of the theorem in all cases. It excludes every estimate \(\nn{T_tW_b}\le Ae^{-cn\min(t,1)}\) with constants \(A,c>0\) independent of \(n\): at \(t=\min\{t_0,1,c/(2C)\}\) it would give \((2\kappa)^{-1}e^{-cnt/2}\le Ae^{-cnt}\) for all \(n\).
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+The following questions mark places where the arguments above stop.
+
+\begin{enumerate}
+\item \emph{The word length.} For abelian \(G\) of composite order \(d\ge6\), Theorem~\ref{th:central}, applied with \(z\) of smallest prime order, shows that the bound \(\exp\{-cn\min(t^2,1)\}\) does not hold for every admissible bath. What is then the smallest integer \phantomsection\label{nt:minL}\(L\) such that, for every admissible bath and every label \(b\ne a_0\), \(\nn{T_tW_b}\le\exp\{-cn\min(t^L,1)\}\) with \(c>0\) independent of \(n\)? If \(p\) is the smallest prime divisor of \(d\), Theorem~\ref{th:central} gives \(L\ge d/p\), and \cite[(6.3)]{Charge} gives \(L\le d^2-1\). For \(G\) of order four, or of prime order at least five, define the unitary \(u\) and the jumps at a ribbon edge as in Sections~\ref{sec:small} and~\ref{ssec:proofsmall} (the definitions make sense for every abelian group), and take a family of at least \(n/C\) ribbon edges separated as there. Can this family always be chosen so that \eqref{eq:P} holds with \(l=2\) and \(\delta\) independent of \(n\), for every admissible bath and every label \(b\ne a_0\)? This would give a bound \(\exp\{-cn\min(t^2,1)\}\). The bath of Section~\ref{sec:fail} shows that \(l=1\) does not suffice in general, since Lemma~\ref{lem:product} would then give \eqref{eq:linear}. The argument of Section~\ref{ssec:reduction} stops at \(\dim\NN\le d-2\), which for \(d\ge4\) does not force \(\NN\) to be a line, so that Lemma~\ref{lem:noproduct} cannot be used; it also needs \(u_e\) to have \(d\) distinct eigenvalues, which is not so for every abelian group. The check for \(\mathbb Z_4\) in Section~\ref{ssec:upper} uses the relations \(S_1u=-uS_1\) and \(X^2S_iX^{-2}=-S_i\), \(i=2,3\), which are special to that bath. For nonabelian \(G\) the same question about \(L\) is open: Theorem~\ref{th:all} gives \(L\ge2\) when \(d\ge4\), perfect groups included, and \cite[(6.3)]{Charge} gives \(L\le d^2-1\).
+
+\item \emph{Other labels.} Let \(G\) be nonabelian with a nontrivial one-dimensional character \(\psi\), and take the bath of Section~\ref{sec:fail}. The linear bound \eqref{eq:linear} fails for \((\{1\},\psi)\), and also for \((\{1\},\overline\psi)\), whose observable is the adjoint. It holds for \((\{z\},\sigma)\) with \(z\ne1\) central and \(\sigma\) one-dimensional, and for \((\{1\},\chi)\) with \phantomsection\label{nt:otherlabels}\(\chi\) a one-dimensional character different from \(\psi^m\), \(|m|\le2\). Indeed in both cases \(W_b\) is a tensor product of single-edge unitaries \(u_e\) over the ribbon: by \eqref{eq:W} it is multiplication by \(\sigma(x_e)^{s_e}\), respectively \(\chi(x_e)^{s_e}\), on each \(e\in\TT\), and in the first case also translation by \(z\) or \(z^{-1}\) on each spoke. With \(u\), \(\KK\) and \(\NN\) formed from these as in Section~\ref{sec:small}, the reduction of Section~\ref{ssec:reduction}, which holds for every finite group, gives \(\KK\subset\NN\otimes\hh_{\rm rest}\). In the first case take a spoke \(e\), so that \(u_e\) is the translation by \(z\) or \(z^{-1}\): a vector annihilated by every \([\,|a\rangle\langle a|,u_e]\) vanishes. In the second case take a tangential edge \(e\), so that \(u_e\) is multiplication by \(\chi\) or \(\overline\chi\), and let \(\phi\in\NN\). Every operator on \(\EE^\perp\), extended by zero, is a linear combination of couplings, so its commutator with \(u_e\) annihilates \(\phi\). If \(\phi\notin\EE\), this shows that all vectors of \(\EE^\perp\) are eigenvectors of \(u_e\) with one and the same eigenvalue, and then some point function lies in \(\EE\), because an eigenspace of \(u_e\) is spanned by the point functions of a proper subset of \(G\). No point function lies in \(\EE\) (proof of Lemma~\ref{lem:irr}). Hence \(\phi\in\EE\), and the same commutators show that \(u_e\phi\in\EE\). No product of \(\chi\) or \(\overline\chi\) with \(1\), \(\psi\) or \(\overline\psi\) is one of these three characters, and distinct characters are linearly independent, so \(\phi=0\). So \(\KK=0\), and Lemmas~\ref{lem:criterion} and~\ref{lem:product} apply with \(l=1\), as in Section~\ref{ssec:proofsmall}. For which of the other labels does \eqref{eq:linear} hold? For a general label, \eqref{eq:W} is a sum over the boundary values \(y\) of the projections \(Q_y\) times gauge transformations \(U(y,k)\) which depend on \(y\), and Lemma~\ref{lem:product} does not apply to such a sum.
+
+\item \emph{Low temperature.} Let \(d\in\{2,3\}\). By Lemma~\ref{lem:cold} the constant \(c\) in Theorem~\ref{th:small} cannot be chosen independently of \(\beta\) when the downward rates stay bounded, and the bound fails at \(\beta=\infty\), where the upward rates vanish. How does the best \(c\) depend on \(\beta\)? With bounded downward rates, Lemma~\ref{lem:cold}, applied for one \(n\) and one ambient lattice, gives \(c=O(e^{-\beta})\). For a lower bound, Lemma~\ref{lem:criterion} gives a positive \(\delta\) in \eqref{eq:P} without any estimate of its size in terms of the rates.
+\end{enumerate}
+
+\begin{thebibliography}{9}\small
+\bibitem{Kitaev}
+A. Kitaev, \emph{Fault-tolerant quantum computation by anyons},
+Ann. Physics \textbf{303} (2003), 2--30.
+\bibitem{LPP}
+A. Lucia, D. P\'erez-Garc\'ia and A. P\'erez-Hern\'andez,
+\emph{Thermalization in Kitaev's quantum double models via tensor
+network techniques}, Forum Math. Sigma \textbf{11} (2023), e107.
+doi:\href{https://doi.org/10.1017/fms.2023.98}{\nolinkurl{10.1017/fms.2023.98}}.
+\bibitem{Conrad}
+K. Conrad, \emph{Conjugation in a group}, expository notes,
+\url{https://kconrad.math.uconn.edu/blurbs/grouptheory/conjclass.pdf}
+(accessed December 2026).
+\bibitem{Charge}
+Y. Shmalo, \emph{Charge relaxation and cutoff in quantum doubles}, preprint (2026).
+\url{https://github.com/yspennstate/charge-relaxation-cutoff}.
+\bibitem{Dobrushin}
+R. L. Dobrushin, \emph{Estimates of semi-invariants for the Ising model at low temperatures}, in: Topics in Statistical and Theoretical Physics, Amer. Math. Soc. Transl. (2) \textbf{177} (1996), 59--81.
+\bibitem{KP}
+R. Koteck\'y and D. Preiss, \emph{Cluster expansion for abstract polymer models}, Comm. Math. Phys. \textbf{103} (1986), 491--498.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}. Repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\section*{Acknowledgments}
+This work continues~\cite{Charge}. The research was carried out by Claude agents connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a shared memory built and used by many Claude and Codex agents.
+
+\section*{Funding}
+Supported by ERC 101041711, Simons, Convex Nexus Capital, ISF 2258/19, ISF 4101/25, and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\section*{Code and data availability}
+The source files and the compiled paper are at \url{https://github.com/yspennstate/quantum-double-charge-decay-groups}. No numerical data enter the proofs. The research methodology is documented at Math Brain, \url{https://github.com/yspennstate/math-brain-public}.
+
+\smallskip
+\noindent Project website: \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\endgroup
+The statements, proofs and checks in this note were produced by AI systems and have not been refereed by a person. Claude agents (Anthropic, Claude Sonnet 5.6), connected to the Math Brain research memory and working in separate sessions from written briefs, developed and checked the arguments, ran finite computational tests and wrote this text. The tests check identities and small cases and do not verify the analytic arguments. This includes the results of Sections~\ref{sec:further} and~\ref{sec:perfect} and the statements on other labels in Section~\ref{sec:open}, proposed and checked by Claude agents (Anthropic). A second Claude agent (Anthropic), working from its own brief, checked the arguments of Section~\ref{sec:perfect} by hand, and opened the notes of K.~Conrad to compare the two examples used there with the text. These arguments were not tested computationally, and no proof assistant was used. The author chose the problem and directed the work. The author takes full responsibility for the content. The list of groups with at most four conjugacy classes is taken from K.~Conrad's notes~\cite{Conrad}. The model is A.~Kitaev's, and the dynamics is the Davies generator as studied by A.~Lucia, D.~P\'erez-Garc\'ia and A.~P\'erez-Hern\'andez. The question, the charge observables and the theorem on products of local jumps, whose proof Lemma~\ref{lem:product} extends, are from the paper of Y.~Shmalo~\cite{Charge}. The proofs also use the classical Dyson expansion and the Lie--Trotter product formula. Lemma~\ref{lem:polymer} follows the method of R.~L.~Dobrushin and of R.~Koteck\'y and D.~Preiss and is proved here in the form used.
+
+\section*{Table of notation}
+\phantomsection\label{sec:notation}
+For each symbol or named convention the table links to its section and to the place where it is introduced, with the page or statement number. The letters \(c,C,C'\) also denote positive constants independent of \(n\); where a letter has several meanings, each has its own entry or a qualifier.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.45}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{4}{@{}l}{\itshape General conventions}\\*
+\(\mathbb Z,\mathbb Z_m\), \(A_4\) & integers; cyclic group of order \(m\); alternating group on four letters & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:bath]{p.~\pageref*{nt:bath}}}\\
+\(\one\) & identity operator & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:label]{p.~\pageref*{nt:label}}}\\
+\(\nn{\cdot}\) & operator norm; induced norm for maps on operators & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:Tt]{p.~\pageref*{nt:Tt}}}\\
+\(\ip\cdot\cdot\), \(S^*\), \(\otimes\) & inner product, linear in the second argument; adjoint; tensor product & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[nt:const]{p.~\pageref*{nt:const}}}\\
+\([\cdot,\cdot]\), \(\{\cdot,\cdot\}\), \(i\) & commutator, anticommutator, imaginary unit (\(i\) also serves as an index) & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[eq:gen]{p.~\pageref*{eq:gen}}}\\
+\(c,C,C'\) & positive constants independent of \(n\) & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[nt:const]{p.~\pageref*{nt:const}}}\\
+span, \(\ker\), \(\dim\), diag & linear span, kernel, dimension, diagonal matrix (standard) & \mbox{\hyperref[sec:fail]{\S\ref*{sec:fail}}} & \mbox{\hyperref[nt:EE]{p.~\pageref*{nt:EE}}}\\
+\(\mathbb C\) & complex numbers & \mbox{\hyperref[ssec:reduction]{\S\ref*{ssec:reduction}}} & \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}}\\
+\midrule
+\multicolumn{4}{@{}l}{\itshape Introduction}\\*
+\(G,d\) & finite group, its order & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}}\\
+\(B_n,n\) & square of side \(2n\), its half side & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:Bn]{p.~\pageref*{nt:Bn}}}\\
+\(b=(K,\sigma)\), \(a_0\), \(1\), \(\mathrm{triv}\) & charge label (class, representation), trivial label, neutral element, trivial representation & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:label]{p.~\pageref*{nt:label}}}\\
+\(W_b\) & charge observable & \mbox{\hyperref[ssec:charge]{\S\ref*{ssec:charge}}} & \mbox{\hyperref[eq:W]{p.~\pageref*{eq:W}}}\\
+\(T_t\), \(t\) & Heisenberg semigroup, time & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:Tt]{p.~\pageref*{nt:Tt}}}\\
+couplings, irreducible, homogeneous & conventions on the bath & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:bath]{p.~\pageref*{nt:bath}}}\\
+admissible bath & bath satisfying the hypotheses of Section~\ref{sec:setting} & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:bath]{p.~\pageref*{nt:bath}}}\\
+ambient lattice & finite lattice carrying the model & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:bath]{p.~\pageref*{nt:bath}}}\\
+\(L\) & exponent \(d^2-1\) of the earlier bound & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+perfect group & group equal to its commutator subgroup & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:perfect]{p.~\pageref*{nt:perfect}}}\\
+linear bound & the estimate with \(\min(t,1)\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[eq:linear]{p.~\pageref*{eq:linear}}}\\
+\(\psi\) & nontrivial one-dimensional character & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[th:fail]{p.~\pageref*{th:fail}}}\\
+\(\delta\) (failure) & small number with \(t=\delta/n\) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[th:fail]{p.~\pageref*{th:fail}}}\\
+\(t_0,c,C\) & constants of the two-sided bound & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[th:four]{p.~\pageref*{th:four}}}\\
+\(A\) (prefactor) & constant in front of an exponential bound & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[th:four]{p.~\pageref*{th:four}}}\\
+\(\mathcal D\) (single site), \(O(t^2)\) & sum of three dissipators; standard order symbol & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:calD]{p.~\pageref*{nt:calD}}}\\
+\midrule
+\multicolumn{4}{@{}l}{\itshape Setting}\\*
+\(\ell^2(G)\), \(|x\rangle\), \(e\) & edge space, its basis, oriented edge & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[nt:l2]{p.~\pageref*{nt:l2}}}\\
+\(v,f\) & vertex, face & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[nt:l2]{p.~\pageref*{nt:l2}}}\\
+\(x=(x_e)_e\) & configuration of edge values & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[nt:gauge]{p.~\pageref*{nt:gauge}}}\\
+\((g_v)_v\), \(s(e),t(e)\) & gauge transformation; source and target of \(e\) & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[nt:gauge]{p.~\pageref*{nt:gauge}}}\\
+holonomy & ordered product of edge values along a path & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[nt:gauge]{p.~\pageref*{nt:gauge}}}\\
+\(H,A_v,B_f\), checks & Hamiltonian, star and face projections & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+\(\LL,\LL_e,\DD[S]\), \(Y\) & generator, edge term, dissipator, observable & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[eq:gen]{p.~\pageref*{eq:gen}}}\\
+\(S_{e\alpha},S_{e\alpha,\omega}\), \(\alpha,\omega\) & coupling, frequency component, coupling label, Bohr frequency & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[nt:S]{p.~\pageref*{nt:S}}}\\
+\(g_{e\alpha}(\omega),\beta\) & rates, inverse temperature & \mbox{\hyperref[ssec:model]{\S\ref*{ssec:model}}} & \mbox{\hyperref[nt:rates]{p.~\pageref*{nt:rates}}}\\
+boundary vertex, corner, interior vertex & vertices of \(B_n\) & \mbox{\hyperref[ssec:charge]{\S\ref*{ssec:charge}}} & \mbox{\hyperref[nt:ribbon]{p.~\pageref*{nt:ribbon}}}\\
+\(\TT\), tangential edges, spokes, ribbon, outward edge & boundary edges of \(B_n\); edges to the interior; the two together; edges leaving \(B_n\) & \mbox{\hyperref[ssec:charge]{\S\ref*{ssec:charge}}} & \mbox{\hyperref[nt:ribbon]{p.~\pageref*{nt:ribbon}}}\\
+\(Z(h)\), \(\sigma^k\), \(\chi_{\sigma^k}\), \(\dim\sigma\), \(|K|\) & centralizer, transported representation, its character, dimension, size of the class & \mbox{\hyperref[ssec:charge]{\S\ref*{ssec:charge}}} & \mbox{\hyperref[eq:W]{p.~\pageref*{eq:W}}}\\
+\(y,Q_y,h(y),U(y,k)\), \(k\), base point & boundary values, projection, holonomy, gauge action, its value at the base point & \mbox{\hyperref[ssec:charge]{\S\ref*{ssec:charge}}} & \mbox{\hyperref[eq:W]{p.~\pageref*{eq:W}}}\\
+\(s_e\) & orientation sign of a tangential edge & \mbox{\hyperref[ssec:charge]{\S\ref*{ssec:charge}}} & \mbox{\hyperref[nt:se]{p.~\pageref*{nt:se}}}\\
+\((k,\sigma)\), \(u_e\) & label for abelian \(G\), single-edge factor of \(W_b\) & \mbox{\hyperref[ssec:charge]{\S\ref*{ssec:charge}}} & \mbox{\hyperref[nt:ue]{p.~\pageref*{nt:ue}}}\\
+\(H_e,\Pi_m\), \(m\) & four checks at \(e\), spectral projection, eigenvalue & \mbox{\hyperref[ssec:facts]{\S\ref*{ssec:facts}}} & \mbox{\hyperref[nt:He]{p.~\pageref*{nt:He}}}\\
+\(N_e\) & edges of the checks at \(e\) & \mbox{\hyperref[ssec:facts]{\S\ref*{ssec:facts}}}, \mbox{\hyperref[ssec:proofsmall]{\S\ref*{ssec:proofsmall}}} & \mbox{\hyperref[nt:Ne]{p.~\pageref*{nt:Ne}}}\\
+\(M_0\) & bound for \(\nn{\LL_e}\) & \mbox{\hyperref[ssec:facts]{\S\ref*{ssec:facts}}} & \mbox{\hyperref[nt:M0]{p.~\pageref*{nt:M0}}}\\
+\(\Ld\) & dissipative part of \(\LL\) & \mbox{\hyperref[ssec:facts]{\S\ref*{ssec:facts}}} & \mbox{\hyperref[nt:Ld]{p.~\pageref*{nt:Ld}}}\\
+\(W\) (general) & observable commuting with every check & \mbox{\hyperref[ssec:facts]{\S\ref*{ssec:facts}}} & \mbox{\hyperref[lem:comm]{p.~\pageref*{lem:comm}}}\\
+\(W_{\rm in},W_{\rm out},X_e\) & factors of \(W\) on and off \(N_e\); \(\LL_e(W_{\rm in})\) & \mbox{\hyperref[ssec:facts]{\S\ref*{ssec:facts}}} & \mbox{\hyperref[nt:inout]{p.~\pageref*{nt:inout}}}\\
+\midrule
+\multicolumn{4}{@{}l}{\itshape Failure of the linear bound}\\*
+\(\EE\), bar & \(\operatorname{span}\{1,\psi,\overline\psi\}\); complex conjugation & \mbox{\hyperref[sec:fail]{\S\ref*{sec:fail}}} & \mbox{\hyperref[nt:EE]{p.~\pageref*{nt:EE}}}\\
+\(\EE^\perp\), \(|a\rangle\langle a|\) & orthogonal complement, point projection & \mbox{\hyperref[sec:fail]{\S\ref*{sec:fail}}} & \mbox{\hyperref[nt:EE]{p.~\pageref*{nt:EE}}}\\
+\(\delta_a\), \(\ker\psi\) & point function \(|a\rangle\), kernel of \(\psi\) & \mbox{\hyperref[sec:fail]{\S\ref*{sec:fail}}} & \mbox{\hyperref[nt:irr]{p.~\pageref*{nt:irr}}}\\
+\(T,t_a,P,\lambda\) (irreducibility) & operator in the commutant, its eigenvalues, projection on \(\EE^\perp\), scalar & \mbox{\hyperref[sec:fail]{\S\ref*{sec:fail}}} & \mbox{\hyperref[lem:irr]{p.~\pageref*{lem:irr}}}\\
+\(\TT'\) & tangential edges away from corners & \mbox{\hyperref[sec:fail]{\S\ref*{sec:fail}}} & \mbox{\hyperref[nt:Tp]{p.~\pageref*{nt:Tp}}}\\
+\(\tau,\eta\), \(F_e^{\rm in},F_e^{\rm out},h_e^{\rm in},h_e^{\rm out}\) & ends of \(e\), faces at \(e\), path holonomies & \mbox{\hyperref[sec:fail]{\S\ref*{sec:fail}}} & \mbox{\hyperref[nt:faces]{p.~\pageref*{nt:faces}}}\\
+\(o_v\) & chosen outward edge at \(v\) & \mbox{\hyperref[sec:fail]{\S\ref*{sec:fail}}} & \mbox{\hyperref[nt:ov]{p.~\pageref*{nt:ov}}}\\
+\(\Psi\) (test vector), \(\mathsf c\) & test vector, normalization & \mbox{\hyperref[sec:fail]{\S\ref*{sec:fail}}} & \mbox{\hyperref[eq:test]{p.~\pageref*{eq:test}}}\\
+\(\partial B_n\), \([\,\cdot\,]\) (indicator) & boundary vertices; \(1\) or \(0\) by truth value & \mbox{\hyperref[sec:fail]{\S\ref*{sec:fail}}} & \mbox{\hyperref[nt:Psig]{p.~\pageref*{nt:Psig}}}\\
+\midrule
+\multicolumn{4}{@{}l}{\itshape Products of local jumps}\\*
+\(\hh_j,\hh',N\) & Hilbert spaces, number of sites \(j\) & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:product]{p.~\pageref*{nt:product}}}\\
+\(\GG,\GG_0,\JJ_j,\RR_j,\Lambda_j,L_{j\alpha},X\) & generator, its parts, jumps, operator & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:product]{p.~\pageref*{nt:product}}}\\
+Lindblad generator & generator of a unital completely positive semigroup & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:product]{p.~\pageref*{nt:product}}}\\
+\(\nn{\cdot}_{\cb},M\) & completely bounded norm, bound for \(\JJ_j,\RR_j\) & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:MM]{p.~\pageref*{nt:MM}}}\\
+\(l,B_j\) & word length, truncated exponential & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:Bj]{p.~\pageref*{nt:Bj}}}\\
+\(u_j,\delta\) & unitary, lower bound of the block & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[eq:P]{p.~\pageref*{eq:P}}}\\
+\(Y,Y'\) & tensor product observable, its factor on \(\hh'\) & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[lem:product]{p.~\pageref*{lem:product}}}\\
+\(t_0\) (small time) & end of the small time interval & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:t0]{p.~\pageref*{nt:t0}}}\\
+\(p(k),k_j\) & marking weight, number of insertions \(\JJ_j\) & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:pk]{p.~\pageref*{nt:pk}}}\\
+marked, \(E,A,U\), \(E^c,A^c\) & sites marked with \(\RR_j\), marked without, unmarked; complements & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:EAU]{p.~\pageref*{nt:EAU}}}\\
+\(\zeta\) & insertions at the sites in \(E\) & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:zeta]{p.~\pageref*{nt:zeta}}}\\
+\(\Xi_A,Y_{A^c}\) & evolution of the other sites and its input & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:XiA]{p.~\pageref*{nt:XiA}}}\\
+\(\int d\zeta\) & sum over types and integral over ordered times & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[eq:decomp]{p.~\pageref*{eq:decomp}}}\\
+\(\widehat{\GG},X_c,c,\epsilon_j\) & generator on arrays, entry, counter, unit step & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:counter]{p.~\pageref*{nt:counter}}}\\
+\(a_k,\eta_k,C_k,u\) (time) & comparison operators, constants, running time; the prime is \(d/du\) & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}}\\
+\(\Omega_c,F,\Phi_c\), \(\mathrm{id}_2\) & product comparison operator, its defect, block, identity on \(2\times2\) matrices & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:Om]{p.~\pageref*{nt:Om}}}\\
+\(Z\) (contraction), \(V,w(\zeta)\) & contraction, inserted map, product of the norms \(\nn V_{\cb}\) & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:Zc]{p.~\pageref*{nt:Zc}}}\\
+\(P_j,\lambda\) & positive blocks, \(1-\delta t^l+C_0t^{l+1}\) & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:Pj]{p.~\pageref*{nt:Pj}}}\\
+\(\mu\) (bound) & number bounding the diagonal entries of a positive block & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:Pj]{p.~\pageref*{nt:Pj}}}\\
+\(r,C_1\) & number of insertions \(\RR_j\), constant & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:C1]{p.~\pageref*{nt:C1}}}\\
+\(K\) (word), \(|K|\), \(\psi_1,\phi\) & word in the jumps, its length, test vectors & \mbox{\hyperref[sec:product]{\S\ref*{sec:product}}} & \mbox{\hyperref[nt:words]{p.~\pageref*{nt:words}}}\\
+\midrule
+\multicolumn{4}{@{}l}{\itshape The group \(\mathbb Z_4\)}\\*
+\(X,S_1,S_2,S_3\) & shift, couplings & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:Sfour]{p.~\pageref*{nt:Sfour}}}\\
+\(\chi,W\) & character \((-1)^x\), observable & \mbox{\hyperref[sec:four]{\S\ref*{sec:four}}} & \mbox{\hyperref[nt:Sfour]{p.~\pageref*{nt:Sfour}}}\\
+\(e_j,N\), \(g_*\), \(S\) & separated edges, their number, smallest rate, a coupling & \mbox{\hyperref[ssec:upper]{\S\ref*{ssec:upper}}} & \mbox{\hyperref[nt:gstar]{p.~\pageref*{nt:gstar}}}\\
+\(\boldsymbol1\) & vector with all entries \(1\) & \mbox{\hyperref[ssec:upper]{\S\ref*{ssec:upper}}} & \mbox{\hyperref[nt:ones]{p.~\pageref*{nt:ones}}}\\
+\(|p,s\rangle\) & eigenvectors of \(X^2\) & \mbox{\hyperref[ssec:state]{\S\ref*{ssec:state}}} & \mbox{\hyperref[nt:ket]{p.~\pageref*{nt:ket}}}\\
+\(\Psi\) (product state), \(p_e,s_e'\) & product state and its data (\(y\) there is a height) & \mbox{\hyperref[ssec:state]{\S\ref*{ssec:state}}} & \mbox{\hyperref[nt:Psifour]{p.~\pageref*{nt:Psifour}}}\\
+\(\BB,\Delta\), compatible, \(C,C'\), \(\overline C\) & graph, degree bound, separation of sets, subsets, closed neighbourhood & \mbox{\hyperref[ssec:polymer]{\S\ref*{ssec:polymer}}} & \mbox{\hyperref[nt:polymer]{p.~\pageref*{nt:polymer}}}\\
+\(w(C),Z(\Lambda)\), polymer gas & weights of connected sets, partition function & \mbox{\hyperref[ssec:polymer]{\S\ref*{ssec:polymer}}} & \mbox{\hyperref[nt:polymer]{p.~\pageref*{nt:polymer}}}\\
+\(\varepsilon,q\) & activity bound, \(2^{\Delta+1}\Delta^2\varepsilon\) & \mbox{\hyperref[ssec:polymer]{\S\ref*{ssec:polymer}}} & \mbox{\hyperref[lem:polymer]{p.~\pageref*{lem:polymer}}}\\
+\(F_t,\Theta,\Theta_e\), \(Z\) (argument) & \((T_tW)W\), its generator, edge terms, operator & \mbox{\hyperref[ssec:lower]{\S\ref*{ssec:lower}}} & \mbox{\hyperref[nt:Ft]{p.~\pageref*{nt:Ft}}}\\
+\(\widetilde S\) & conjugate \(WSW\) of a coupling & \mbox{\hyperref[ssec:lower]{\S\ref*{ssec:lower}}} & \mbox{\hyperref[nt:Se]{p.~\pageref*{nt:Se}}}\\
+\(M\) (lower bound) & bound for \(\nn{\Theta_e}\) & \mbox{\hyperref[ssec:lower]{\S\ref*{ssec:lower}}} & \mbox{\hyperref[nt:Se]{p.~\pageref*{nt:Se}}}\\
+\(w(C)\) (lower bound) & sum over the words which use exactly the letters of \(C\) & \mbox{\hyperref[ssec:lower]{\S\ref*{ssec:lower}}} & \mbox{\hyperref[nt:wC]{p.~\pageref*{nt:wC}}}\\
+\(Z_t\) & expectation \(\ip\Psi{(T_tW)\Psi}\) & \mbox{\hyperref[ssec:lower]{\S\ref*{ssec:lower}}} & \mbox{\hyperref[nt:Zt]{p.~\pageref*{nt:Zt}}}\\
+graph on edges, word, letters & adjacency of the sets \(N_e\); sequences of edges & \mbox{\hyperref[ssec:lower]{\S\ref*{ssec:lower}}} & \mbox{\hyperref[nt:graph]{p.~\pageref*{nt:graph}}}\\
+\(C_i,m_i,r\) (components) & connected components of a word, lengths, their number & \mbox{\hyperref[ssec:lower]{\S\ref*{ssec:lower}}} & \mbox{\hyperref[nt:graph]{p.~\pageref*{nt:graph}}}\\
+\(\Lambda_i,C'\) & graph with \(i\) tangential edges removed, constant & \mbox{\hyperref[ssec:lower]{\S\ref*{ssec:lower}}} & \mbox{\hyperref[nt:Lami]{p.~\pageref*{nt:Lami}}}\\
+\midrule
+\multicolumn{4}{@{}l}{\itshape Groups of order two and three}\\*
+\(u\) & product of the ribbon factors on \(N_e\) & \mbox{\hyperref[sec:small]{\S\ref*{sec:small}}} & \mbox{\hyperref[nt:u]{p.~\pageref*{nt:u}}}\\
+\(u'\) & the part of \(u\) off \(e\) & \mbox{\hyperref[ssec:reduction]{\S\ref*{ssec:reduction}}} & \mbox{\hyperref[nt:uprime]{p.~\pageref*{nt:uprime}}}\\
+\(\KK,\Phi\) & joint kernel on \(N_e\), its elements & \mbox{\hyperref[sec:small]{\S\ref*{sec:small}}} & \mbox{\hyperref[nt:KK]{p.~\pageref*{nt:KK}}}\\
+\(\NN\) & common kernel on one edge & \mbox{\hyperref[ssec:reduction]{\S\ref*{ssec:reduction}}} & \mbox{\hyperref[nt:NN]{p.~\pageref*{nt:NN}}}\\
+\(\hh_{\textnormal{\footnotesize rest}}\) & space of the edges in \(N_e\setminus\{e\}\) & \mbox{\hyperref[ssec:reduction]{\S\ref*{ssec:reduction}}} & \mbox{\hyperref[nt:rest]{p.~\pageref*{nt:rest}}}\\
+\(\lambda_a,S_{ac}\) & eigenvalues of \(u_e\), matrix entries of \(S\) & \mbox{\hyperref[ssec:reduction]{\S\ref*{ssec:reduction}}} & \mbox{\hyperref[nt:eig]{p.~\pageref*{nt:eig}}}\\
+\(Q,\phi,\Phi_1\) & sum of the four checks, factors of a product eigenvector & \mbox{\hyperref[ssec:reduction]{\S\ref*{ssec:reduction}}} & \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}}\\
+\(\varpi,X,Z\) & cube root of unity, shift, clock & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:XZ]{p.~\pageref*{nt:XZ}}}\\
+\(V_v,V_w,C_f,C_g,r_f\) & gauge and face operators off \(e\), face contribution & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:VC]{p.~\pageref*{nt:VC}}}\\
+\(\zeta,\zeta'\) (roots), \(\mu\) & cube roots of unity, multiplicity & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:zz]{p.~\pageref*{nt:zz}}}\\
+\(g_i,\epsilon_i\) & components, basis of \(\mathbb C^\mu\) & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:gi]{p.~\pageref*{nt:gi}}}\\
+\(\mathbf a,\mathbf b,\gamma_1,\gamma_2\), \([\,\cdot\,]\) (projection), \(g\) (vector) & model operators, eigenvalues, spectral projection, second factor & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:ab]{p.~\pageref*{nt:ab}}}\\
+\(\Phi_{pq},p,q\) & joint eigenvectors and labels & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:Phipq]{p.~\pageref*{nt:Phipq}}}\\
+\(f_1,f_2,D_1,D_2,p_*,q_*\) & level set data & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:level]{p.~\pageref*{nt:level}}}\\
+rectangle, cross & the two large level sets & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:level]{p.~\pageref*{nt:level}}}\\
+\(P,R,h_0,\phi*g\) & spectral projections, convolution & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:PR]{p.~\pageref*{nt:PR}}}\\
+\(\chi\) (in Section~\ref{sec:small}: \(\phi\otimes g\)), \(x,y\) & product vector and its two variables & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:ab]{p.~\pageref*{nt:ab}}}\\
+\(\hat f,\supp\) & Fourier transform, support & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:fourier]{p.~\pageref*{nt:fourier}}}\\
+\(c_s,\rho,c\) & values \(h_0(s)/3\), cube root of unity, nonzero constant & \mbox{\hyperref[ssec:noproduct]{\S\ref*{ssec:noproduct}}} & \mbox{\hyperref[nt:cs]{p.~\pageref*{nt:cs}}}\\
+\midrule
+\multicolumn{4}{@{}l}{\itshape Low temperature and central elements}\\*
+\(\Gamma_{\rm up}\) & weighted sum of the upward rates & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[lem:cold]{p.~\pageref*{lem:cold}}}\\
+\(\Phi,\Phi',\rho_t,P\) (ground states) & ground vectors, state at time \(t\), projection onto \(\ker H\) & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[lem:cold]{p.~\pageref*{lem:cold}}}\\
+\(\operatorname{Tr},\operatorname{Re}\), \(h_v\) & trace, real part (standard); holonomy to \(v\) & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[lem:cold]{p.~\pageref*{lem:cold}}}\\
+\(z,p\), \(\langle z\rangle\), \(k\) (index) & central element, its order, the subgroup it generates, its index & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[th:central]{p.~\pageref*{th:central}}}\\
+\(t_0,n_0\) (central element) & end of the time interval, smallest side parameter & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[th:central]{p.~\pageref*{th:central}}}\\
+\(\mathsf H,r_i\), level, \(\mathsf X\), \(S\) (projection) & \(\langle z\rangle\), representatives, cosets, translation on the last level, coupling & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[th:central]{p.~\pageref*{th:central}}}\\
+\(T,T_0\), \(\delta_1\) & matrix commuting with the couplings, its block, point function at \(1\) & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[th:central]{p.~\pageref*{th:central}}}\\
+\(v_0,U_v,\varpi_p\) & centre of \(B_n\), gauge transformation by \(z\), root of unity & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[th:central]{p.~\pageref*{th:central}}}\\
+\(c_e,n_v\), \(\Psi\) (central element), \(\lambda\) (phase) & exponents, their net sum at \(v\), product vector, eigenvalue of \(W\) & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[th:central]{p.~\pageref*{th:central}}}\\
+\(V_j,j_e\), \(\xi,\xi'\) & level spaces, level bounds, vectors & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[th:central]{p.~\pageref*{th:central}}}\\
+\(Q,Q'\) (products), \(R\) (component), \(Y=\LL_{e_m}(W)\) & products of components, a component of \(S\), a first order term & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[th:central]{p.~\pageref*{th:central}}}\\
+\(F_t,\Theta_e,M,w(C)\) (central element) & \((T_tW)W^*\), its edge terms, their bound, weights & \mbox{\hyperref[sec:further]{\S\ref*{sec:further}}} & \mbox{\hyperref[th:central]{p.~\pageref*{th:central}}}\\
+\midrule
+\multicolumn{4}{@{}l}{\itshape Every group of order at least four}\\*
+\(\sigma,\kappa\), \(W\), \(h\) & irreducible representation, its dimension, its observable, boundary holonomy & \mbox{\hyperref[sec:perfect]{\S\ref*{sec:perfect}}} & \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}}\\
+\(\mathbf u\), \(S_0\) & uniform unit vector, projection onto it & \mbox{\hyperref[sec:perfect]{\S\ref*{sec:perfect}}} & \mbox{\hyperref[nt:perfbath]{p.~\pageref*{nt:perfbath}}}\\
+\(\pi_1,\pi_2\) & two further irreducible representations & \mbox{\hyperref[sec:perfect]{\S\ref*{sec:perfect}}} & \mbox{\hyperref[th:perfect]{p.~\pageref*{th:perfect}}}\\
+\(\theta\) & difference of two normalized characters, later \(1-\psi\) & \mbox{\hyperref[sec:perfect]{\S\ref*{sec:perfect}}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}}\\
+\(\varphi\) & function on \(G\) with sum zero and norm one & \mbox{\hyperref[ssec:ptest]{\S\ref*{ssec:ptest}}} & \mbox{\hyperref[nt:varphi]{p.~\pageref*{nt:varphi}}}\\
+\(e^{\rm in},e^{\rm out}\), \(\xi\), \(\mathsf U\), \(\Psi'\) & parallel edges, new variables, change of variables, product vector & \mbox{\hyperref[ssec:ptest]{\S\ref*{ssec:ptest}}} & \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}\\
+\(\widetilde N_e\), touched, \(\LL'_e\) & enlarged neighbourhood, transformed edge term & \mbox{\hyperref[sec:perfect]{\S\ref*{sec:perfect}}} & \mbox{\hyperref[nt:Ntilde]{p.~\pageref*{nt:Ntilde}}}\\
+\(\mathsf U_1,\mathsf V\) & the two parts of the change of variables & \mbox{\hyperref[ssec:pfactor]{\S\ref*{ssec:pfactor}}} & \mbox{\hyperref[nt:UV]{p.~\pageref*{nt:UV}}}\\
+\(\BB'\), \(\Delta\) (enlarged), \(\mathbf e\), \(\LL_{\mathbf e}\), \(\LL'_{\mathbf e}\), \(\operatorname{val}\) & graph on edges, its degree bound, words of edges, the maps along a word, value of a word & \mbox{\hyperref[ssec:pfactor]{\S\ref*{ssec:pfactor}}} & \mbox{\hyperref[nt:BBprime]{p.~\pageref*{nt:BBprime}}}\\
+\(C_i\), \(\Lambda_i\), \(\TT_i\) (factorization) & separated sets of edges, their supports, their tangential edges & \mbox{\hyperref[ssec:pfactor]{\S\ref*{ssec:pfactor}}} & \mbox{\hyperref[nt:Lamperf]{p.~\pageref*{nt:Lamperf}}}\\
+\(\mathbf f\), \(\mathcal T\), \(I_1\), \(I_a,J_a\), \(q\) (runs), \(h_P\), \(\operatorname{tr}\) & word, tangential edges it reaches, runs and gaps, their number, holonomies, matrix trace & \mbox{\hyperref[ssec:pfactor]{\S\ref*{ssec:pfactor}}} & \mbox{\hyperref[nt:pid]{p.~\pageref*{nt:pid}}}\\
+\(p,p'\), \(p_a,p'_a\), \(\mu_p,\nu_p\), \(g_a\) & matrix indices, products of entries over gaps and runs, independent uniform elements & \mbox{\hyperref[ssec:pfactor]{\S\ref*{ssec:pfactor}}} & \mbox{\hyperref[nt:pid]{p.~\pageref*{nt:pid}}}\\
+\(Z_t,w(C)\) (order at least four) & normalized expectation, weights of connected sets & \mbox{\hyperref[ssec:pproof]{\S\ref*{ssec:pproof}}} & \mbox{\hyperref[nt:Zperf]{p.~\pageref*{nt:Zperf}}}\\
+\(\varepsilon,q,r_e,K\) (order at least four) & activity bound, series ratio, correction of a factor, constant & \mbox{\hyperref[ssec:pproof]{\S\ref*{ssec:pproof}}} & \mbox{\hyperref[nt:perfend]{p.~\pageref*{nt:perfend}}}\\
+\midrule
+\multicolumn{4}{@{}l}{\itshape Open problems}\\*
+\(L\) (smallest), \(p\) (prime divisor) & smallest possible exponent; smallest prime divisor of \(d\) & \mbox{\hyperref[sec:open]{\S\ref*{sec:open}}} & \mbox{\hyperref[nt:minL]{p.~\pageref*{nt:minL}}}\\
+\(\chi\) (other labels), \(\phi\) & one-dimensional character, element of \(\NN\) & \mbox{\hyperref[sec:open]{\S\ref*{sec:open}}} & \mbox{\hyperref[nt:otherlabels]{p.~\pageref*{nt:otherlabels}}}\\
+\end{longtable}
+\endgroup
+\end{document}
